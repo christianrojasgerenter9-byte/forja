@@ -9768,6 +9768,20 @@
     function renderModeToggle() {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       renderNivelCali();
+      const vistaYoga = document.getElementById('vista-yoga');
+      const gridNormal = document.getElementById('exGrid');
+      if (vistaYoga) {
+        if (mode === 'yoga') {
+          if (gridNormal) gridNormal.style.display = 'none';
+          vistaYoga.style.display = 'block';
+          if (window.FORJAYoga && typeof window.FORJAYoga.montar === 'function') {
+            window.FORJAYoga.montar(vistaYoga);
+          }
+        } else {
+          vistaYoga.style.display = 'none';
+          if (gridNormal) gridNormal.style.display = '';
+        }
+      }
     }
     function renderNivelCali() {
       const box = document.getElementById('nivelCali'); if (!box) return;
@@ -12863,6 +12877,7 @@
       <button type="button" class="co-x" id="coSalir">Salir</button>
     </div>
   </div>
+  <script src="forja-yoga.js"></script>
 </body>
 
 </html>
