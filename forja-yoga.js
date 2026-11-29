@@ -33,49 +33,48 @@
     contenedor.innerHTML =
       "<section id=\"forja-yoga-app\">" +
       tarjetas +
-      "<div id=\"forja-yoga-timer\" style=\"margin-top:12px;padding:12px;border-radius:10px;background:#0b0e0c;color:#fff;display:none;\"><\div>" +
-      "<\section>";
+      "<div id=\"forja-yoga-timer\" style=\"margin-top:12px;padding:12px;border-radius:10px;background:#0b0e0c;color:#fff;display:none;\"><div>" +
+      "</section>";
 
     contenedor.querySelectorAll("button[data-postura]").forEach(function (boton) {
       boton.addEventListener("click", function () {
         const clave = boton.getAttribute("data-postura");
         iniciarTemporizador(POSTURAS_YOGA[clave]);
       });
-    }); let intervaloYoga = null;
+    });
+  }
+  let intervaloYoga = null;
 
-    function iniciarTemporizador(postura) {
-      const caja = document.getElementById("forja-yoga-timer");
-      if (!postura || !caja) return;
+  function iniciarTemporizador(postura) {
+    const caja = document.getElementById("forja-yoga-timer");
+    if (!postura || !caja) return;
 
-      if (intervaloYoga) clearInterval(intervaloYoga);
+    if (intervaloYoga) clearInterval(intervaloYoga);
 
-      let restante = postura.segundos;
-      caja.style.display = "block";
-      caja.innerHTML = "<strong>" + postura.nombre + ":</strong> <span id=\"yoga-seg\">" + restante + "</span>s";
+    let restante = postura.segundos;
+    caja.style.display = "block";
+    caja.innerHTML = "<strong>" + postura.nombre + ":</strong> <span id=\"yoga-seg\">" + restante + "</span>s";
 
-      intervaloYoga = setInterval(function () {
-        restante -= 1;
-        const span = document.getElementById("yoga-seg");
-        if (span) span.textContent = String(restante);
+    intervaloYoga = setInterval(function () {
+      restante -= 1;
+      const span = document.getElementById("yoga-seg");
+      if (span) span.textContent = String(restante);
 
-        if (restante <= 0) {
-          clearInterval(intervaloYoga);
-          caja.innerHTML = "<strong>¡Listo!</strong> Completaste <strong>" + postura.nombre + "</strong>.";
-        }
-      }, 1000);
-    }
-    function montarModulo() {
-      // Busca un contenedor existente o usa el body como respaldo seguro
-      const destino = document.getElementById("vista-yoga") || document.body;
-      renderizarRutina(destino);
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", montarModulo);
-    } else {
-      montarModulo();
-    }
-
-
+      if (restante <= 0) {
+        clearInterval(intervaloYoga);
+        caja.innerHTML = "<strong>¡Listo!</strong> Completaste <strong>" + postura.nombre + "</strong>.";
+      }
+    }, 1000);
+  }
+  function montarModulo() {
+    // Busca un contenedor existente o usa el body como respaldo seguro
+    const destino = document.getElementById("vista-yoga") || document.body;
+    renderizarRutina(destino);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", montarModulo);
+  } else {
+    montarModulo();
   }
   window.FORJAYoga = {
     montar: renderizarRutina
