@@ -21,10 +21,11 @@
     const tarjetas = Object.entries(POSTURAS_YOGA)
       .map(function ([clave, postura]) {
         return (
-          "<div style=\"border:1px solid #2b332e;border-radius:12px;padding:12px;margin-bottom:10px;\">" +
+          "<div class=\"card\" style=\"margin-bottom:12px;\">" +
           "<strong>" + postura.nombre + "</strong> (" + postura.segundos + "s)<br>" +
           "<small>" + postura.respiracion + "</small><br>" +
-          "<button type=\"button\" data-postura=\"" + clave + "\">Iniciar</button>" +
+          "<button type=\"button\" class=\"btn btn-molten\" data-postura=\"" + clave +
+          "\">Iniciar</button>" +
           "</div>"
         );
       })
@@ -33,7 +34,7 @@
     contenedor.innerHTML =
       "<section id=\"forja-yoga-app\">" +
       tarjetas +
-      "<div id=\"forja-yoga-timer\" style=\"margin-top:12px;padding:12px;border-radius:10px;background:#0b0e0c;color:#fff;display:none;\"><div>" +
+      "<div id=\"forja-yoga-timer\" class=\"card\" style=\"margin-top:12px;text-align:center;font-size:20px;display:none;\"></div>" +
       "</section>";
 
     contenedor.querySelectorAll("button[data-postura]").forEach(function (boton) {
@@ -53,7 +54,7 @@
 
     let restante = postura.segundos;
     caja.style.display = "block";
-    caja.innerHTML = "<strong>" + postura.nombre + ":</strong> <span id=\"yoga-seg\">" + restante + "</span>s";
+    caja.innerHTML = "<strong>" + postura.nombre + "</strong><br><span id=\"yoga-seg\" style=\"color:var(--orange);font-size:64px;font-weight:800;\">" + restante + "</span>s";
 
     intervaloYoga = setInterval(function () {
       restante -= 1;
