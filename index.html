@@ -5783,6 +5783,14 @@
       color: var(--text)
     }
 
+    #view-rutinas.yoga-on>*:not(.section-head):not(#modeToggle):not(#vista-yoga):not(#view-box) {
+      display: none !important;
+    }
+
+    #view-rutinas.yoga-on #exCountPill {
+      display: none;
+    }
+
     .nivel-cali {
       margin: 12px 0 4px
     }
@@ -9768,6 +9776,7 @@
     function renderModeToggle() {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       renderNivelCali();
+      document.getElementById('view-rutinas').classList.toggle('yoga-on', mode === 'yoga');
       const vistaYoga = document.getElementById('vista-yoga');
       const gridNormal = document.getElementById('exGrid');
       if (vistaYoga) {
