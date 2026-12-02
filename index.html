@@ -9182,6 +9182,7 @@
       if (/zancadas? con carga/.test(n)) return ['zancadas-carga', tipo];
       if (/cristo/.test(n) && /acostado/.test(n)) return ['cristos-mancuernas-acostado', tipo];
       if (/press de pecho/.test(n) && /ladrillo/.test(n)) return ['press-pecho-mancuernas-ladrillos', tipo];
+      if (/press de banca/.test(n) && /barra/.test(n)) return ['press-banca-barra', tipo];
       if (/flexion/.test(n) && /lastrad|mochila/.test(n)) return ['flexiones-lastradas-mochila', tipo];
       if (/pantorrilla/.test(n) && /carga/.test(n)) return ['pantorrilla-carga', tipo];
       if (/puente de gluteo con peso/.test(n)) return ['puente-gluteo-peso', tipo];

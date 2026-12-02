@@ -7,7 +7,7 @@
    Nada de Firestore ni de contenido PRO pasa por el caché.
    ============================================================ */
 
-const VERSION = 'forja-v219'; const CACHE_SHELL = `${VERSION}-shell`;
+const VERSION = 'forja-v220'; const CACHE_SHELL = `${VERSION}-shell`;
 const CACHE_EXTERNO = `${VERSION}-externo`;
 
 const CASCARA = [
