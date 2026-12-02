@@ -26,7 +26,11 @@
           "<div class=\"card\" style=\"margin-bottom:12px;\">" +
           "<strong>" + postura.nombre + "</strong> (" + postura.segundos + "s)<br>" +
           "<small>" + postura.respiracion + "</small><br>" +
-          (postura.video ? "<video src=\"" + postura.video + "\" poster=\"" + postura.video.replace(".mp4", ".jpg") + "\" muted loop playsinline controls preload=\"none\" style=\"width:100%;max-width:280px;border-radius:12px;display:block;margin:10px 0;\"></video>" : "") +
+          (postura.video ?
+            "<div style=\"position:relative;width:100%;height:min(72vh,560px);margin:12px 0;border-radius:12px;overflow:hidden;background:#000;\">" +
+            "<div style=\"position:absolute;inset:-30px;background:url('" + postura.video.replace(".mp4", ".jpg") + "') center/cover;filter:blur(22px) brightness(.4);\"></div>" +
+            "<video src=\"" + postura.video + "\" poster=\"" + postura.video.replace(".mp4", ".jpg") + "\" muted loop playsinline controls preload=\"none\" style=\"position:relative;display:block;height:100%;width:100%;object-fit:contain;\"></video>" +
+            "</div>" : "") +
           "<button type=\"button\" class=\"btn btn-molten\" data-postura=\"" + clave +
           "\">Iniciar</button>" +
           "</div>"
