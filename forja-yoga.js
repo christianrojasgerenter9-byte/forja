@@ -7,11 +7,13 @@
     perro_abajo: {
       nombre: "perro boca abajo",
       segundos: 30,
+      video: "forja-yoga-perro-abajo.mp4",
       respiracion: "Inhala al alargar la espalda, exhala bajando talones con suavidad."
     },
     cobra: {
       nombre: "cobra suave",
       segundos: 25,
+      video: "forja-yoga-cobra.mp4",
       respiracion: "Inhala abriendo el pecho sin forzar lumbar, exhala al bajar."
     }
   };
@@ -24,6 +26,7 @@
           "<div class=\"card\" style=\"margin-bottom:12px;\">" +
           "<strong>" + postura.nombre + "</strong> (" + postura.segundos + "s)<br>" +
           "<small>" + postura.respiracion + "</small><br>" +
+          (postura.video ? "<video src=\"" + postura.video + "\" poster=\"" + postura.video.replace(".mp4", ".jpg") + "\" muted loop playsinline controls preload=\"none\" style=\"width:100%;max-width:280px;border-radius:12px;display:block;margin:10px 0;\"></video>" : "") +
           "<button type=\"button\" class=\"btn btn-molten\" data-postura=\"" + clave +
           "\">Iniciar</button>" +
           "</div>"
