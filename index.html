@@ -2897,6 +2897,18 @@
       border-radius: 99px
     }
 
+    /* Modo enfoque: solo se ilumina el ejercicio que toca; los demás se apagan */
+    #exGrid:has(.es-siguiente) .ex-card:not(.es-siguiente) {
+      opacity: .35;
+      filter: grayscale(.7);
+    }
+
+
+    #exGrid:has(.es-siguiente) .ex-card:not(.es-siguiente):hover {
+      opacity: 1;
+      filter: none;
+    }
+
     @keyframes sube {
       from {
         transform: translateY(10px);
@@ -7748,7 +7760,7 @@
         { hash: "c819f205f0d434a83175a72832cb0d081227dea24e648a016f9b4c6d515898cc", vence: "2026-09-30" },  // SEPTIEMBRE — SHAZAM!
         { hash: "419a485fb72cab6d23a2a8437fe3672e5c50a774f6e19c306e22e6d74e5a9734", vence: "2026-10-31" },  // OCTUBRE
         { hash: "1cf23940d1e5884339a36e0eebee52450eb2958cf7a5b3132be25d36adf29d27", vence: "2026-11-30" },  // NOVIEMBRE
-        { hash: "347bb40ef81838d0aa78346677368bc2c818591f991742f204cf897748258a96", vence: "2026-12-31" },  // DICIEMBRE 
+        { hash: "347bb40ef81838d0aa78346677368bc2c818591f991742f204cf897748258a96", vence: "2026-12-31" },  // DICIEMBRE
       ],
       PRECIO_PRO: 199 // MXN / mes
     };
