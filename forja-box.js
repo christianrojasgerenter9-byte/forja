@@ -305,223 +305,221 @@
     return [h("div", { "class": "bx-card bx-lock" }, [h("div", { "class": "bx-big", text: "🥊" }), h("h3", { text: "¡Sesión terminada!" }), h("p", { "class": "muted", text: "Buen trabajo. Hidrátate, estira hombros y muñecas y descansa." }), h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Volver", onclick: function () { E.fin = false; pintar() } }), h("button", { "class": "btn btn-ghost", type: "button", text: "Hablar con el coach", onclick: function () { E.fin = false; tab = "coach"; pintar() } })])])];
   }
   /* Videos demostrativos por movimiento (archivo junto al index). Se pueden sustituir con window.FORJA_BOX_VIDEOS */
-  var VIDEOS = {
-    "Jab": "forja-box-jab.mp4", "Cruzado (recto trasero)": "forja-box-cruzado.mp4", "Gancho adelantado": "forja-box-gancho-adelantado.mp4", "Gancho trasero": "forja-box-gancho-trasero.mp4", "Uppercut trasero": "forja-box-uppercut-trasero.mp4", "Guardia": "forja-box-guardia.mp4", "Esquiva lateral (slip)": "forja-box-esquiva-lateral.mp4", "Esquiva en U (bob & weave)": "forja-box-esquiva-u.mp4", "Bloqueo": "forja-box-bloqueo.mp4", "Uppercut adelantado": "forja-box-uppercut-adelantado.mp4", "Parry (desvío)": "forja-box-parry.mp4", "Retroceso": "forja-box-retroceso.mp4", "Postura base": "forja-box-postura-base.mp4", "Paso adelante / atrás": "forja-box-paso-adelante-atras.mp4", "Desplazamiento lateral": "forja-box-desplazamiento-lateral.mp4""; function aBlob(u) { try { if (u.indexOf("data: ") !== 0) return u; var i = u.indexOf(", "), m = /^data:([^;,]+)/.exec(u)[1], bin = atob(u.slice(i + 1)), a = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++)a[k] = bin.charCodeAt(k); return URL.createObjectURL(new Blob([a], { type: m })) } catch (e) { return u } }
+  var VIDEOS = { "Jab": "forja-box-jab.mp4", "Cruzado (recto trasero)": "forja-box-cruzado.mp4", "Gancho adelantado": "forja-box-gancho-adelantado.mp4", "Gancho trasero": "forja-box-gancho-trasero.mp4", "Uppercut trasero": "forja-box-uppercut-trasero.mp4", "Guardia": "forja-box-guardia.mp4", "Esquiva lateral (slip)": "forja-box-esquiva-lateral.mp4", "Esquiva en U (bob & weave)": "forja-box-esquiva-u.mp4", "Bloqueo": "forja-box-bloqueo.mp4", "Uppercut adelantado": "forja-box-uppercut-adelantado.mp4", "Parry (desvío)": "forja-box-parry.mp4", "Retroceso": "forja-box-retroceso.mp4", "Postura base": "forja-box-postura-base.mp4", "Paso adelante / atrás": "forja-box-paso-adelante-atras.mp4", "Desplazamiento lateral": "forja-box-desplazamiento-lateral.mp4", "Pivote": "forja-box-pivote.mp4" }; function aBlob(u) { try { if (u.indexOf("data:") !== 0) return u; var i = u.indexOf(","), m = /^data:([^;,]+)/.exec(u)[1], bin = atob(u.slice(i + 1)), a = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++)a[k] = bin.charCodeAt(k); return URL.createObjectURL(new Blob([a], { type: m })) } catch (e) { return u } }
   function videoDe(t) {
-        var src = VIDEOS[t]; if (!src) return h("div", { "class": "bx-video", text: "Video demostrativo: próximamente" });
-        var po = (window.FORJA_BOX_POSTERS || {})[t] || (src.indexOf("data:") === 0 ? "" : src.replace(/\.mp4$/, ".jpg"));
-        var nota = h("div", { "class": "bx-cap", text: "Video de referencia generado con IA. Tu coach tiene la última palabra." });
-        var v = h("video", { "class": "bx-vid", controls: "controls", playsinline: "", loop: "", preload: "auto", "aria-label": "Video demostrativo: " + t });
-        if (po) v.setAttribute("poster", po);
-        v.muted = true; v.src = aBlob(src);
-        v.addEventListener("error", function () {
-          nota.textContent = "No se pudo cargar el video. Revisa tu conexión o intenta en un momento. ";
-          var rb = h("button", { type: "button", "class": "bx-link", text: "Reintentar", onclick: function () { nota.textContent = "Video de referencia generado con IA. Tu coach tiene la última palabra."; v.src = aBlob(src); try { v.load() } catch (e) { } } });
-          nota.appendChild(rb);
-        });
-        setTimeout(function () { if (v.readyState === 0 && !v.error) { try { v.load() } catch (e) { } } }, 3000);
-        return h("div", null, [v, nota]);
-      }
-  function tecCard(g) { var ps = PASOS[g.t]; return h("div", { "class": "bx-card" }, [h("h3", { text: (g.n ? g.n + " · " : "") + g.t }), h("p", { text: g.d }), ps ? h("div", null, [h("div", { "class": "bx-sub", text: "Paso a paso" }), h("ol", { "class": "bx-list" }, ps.map(function (x) { return h("li", { text: x }) }))]) : null, g.c ? h("p", { "class": "muted", text: "Clave: " + g.c }) : null, g.e ? h("p", { "class": "muted", text: "Error común: " + g.e }) : null, videoDe(g.t)])
-}
-  function vistaTecnica() {
-  var k = [h("div", { "class": "bx-card" }, [h("h3", { text: "Numeración de golpes" }), h("p", { "class": "muted", text: "Mano adelantada = la del lado que llevas al frente. 1 jab, 2 cruzado, 3 y 4 ganchos, 5 y 6 uppercuts. Así se cantan las combinaciones." })])];
-  k.push(h("h4", { "class": "bx-h", text: "Golpes" })); GOLPES.forEach(function (g) { k.push(tecCard(g)) });
-  k.push(h("h4", { "class": "bx-h", text: "Defensa" })); DEFENSA.forEach(function (g) { k.push(tecCard(g)) });
-  k.push(h("h4", { "class": "bx-h", text: "Juego de pies" })); FOOTWORK.forEach(function (g) { k.push(tecCard(g)) });
-  k.push(h("h4", { "class": "bx-h", text: "Combinaciones por nivel" }));
-  [1, 2, 3].forEach(function (n) { k.push(h("div", { "class": "bx-card" }, [h("h3", { text: "Nivel " + n + " · " + NIVELES[n] }), h("ul", { "class": "bx-list" }, COMBOS[n].map(function (c) { return h("li", { text: c + "  →  " + expl(c) }) }))])) });
-  return k;
-}
-function vistaCoach() {
-  var ult = ls.get("forja_box_ultima", "");
-  var msg = "Hola coach, soy " + nombreU() + " (FORJA). Nivel: " + NIVELES[nivel] + "." + (ult ? " Mi última rutina: " + ult + "." : "") + " Mi duda es: ";
-  var ok = !!BOX.WHATSAPP;
-  return [h("div", { "class": "bx-card" }, [
-    h("h3", { text: "Habla con el coach de box" }),
-    h("p", { text: "¿Dudas con una técnica, una combinación o tu rutina? Escríbele por WhatsApp. Si prefieres una videollamada, se agenda por el mismo chat." }),
-    h("p", { "class": "muted", text: "Coach: " + BOX.COACH }),
-    h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: ok ? "Abrir WhatsApp" : "WhatsApp: por confirmar", disabled: ok ? null : "disabled", onclick: function () { if (ok) window.open("https://wa.me/" + BOX.WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener") } })]),
-    h("p", { "class": "muted", text: "El mensaje ya lleva tu nombre, tu nivel y tu última rutina." })
-  ])];
-}
-function vistaGym() {
-  var a = acceso(), G = BOX.GYM;
-  var k = [h("div", { "class": "bx-card" }, [
-    h("span", { "class": "eyebrow", text: "Entrena en persona" }), h("h3", { text: "Gimnasio de box: " + G.nombre }),
-    h("p", { text: "Dirección: " + G.direccion }), h("p", { text: "Horario: " + G.horario }),
-    h("p", { "class": "muted", text: "Propuesta (por confirmar con el gimnasio): primera clase de prueba sin costo, una vez por persona. Después, puedes entrenar mientras tu FORJA PRO esté activo. Si aún no lo tienes, puedes pagar un pase del día (" + BOX.PRECIOS.dia + ") o la mensualidad (" + BOX.PRECIOS.mes + ") directamente en el gimnasio." })
-  ]),
-  h("div", { "class": "bx-card" }, [
-    h("h3", { text: "Cómo se verifica tu acceso" }),
-    h("ul", { "class": "bx-list" }, [h("li", { text: "En el gimnasio te piden abrir FORJA y entrar a Box." }), h("li", { text: "Muestras tu pantalla de acceso: nombre, fecha y hora en vivo." }), h("li", { text: "Si no tienes acceso activo, el staff registra tu pago y se habilita en tu app." })]),
-    h("p", { "class": "muted", text: "Tu estado: " + (a ? a.txt : "sin acceso activo") }),
-    h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Mostrar mi pantalla de acceso", onclick: function () { if (!aceptoResp()) mostrarResp(pantallaVisitante); else pantallaVisitante() } })])
-  ]),
-  h("div", { "class": "bx-foot" }, [h("button", { type: "button", "class": "bx-link", text: "Acceso del personal del gimnasio", onclick: staffLogin })])];
-  return k;
-}
-
-/* ===================== Pantalla del visitante ===================== */
-function pantallaVisitante() {
-  var a = acceso();
-  var clk = h("div", { "class": "bx-clock" }), fch = h("div", { "class": "bx-date", text: (function (t) { return t.charAt(0).toUpperCase() + t.slice(1) })(fechaLarga(hoy())) });
-  function t() { var d = new Date(); clk.textContent = p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) }
-  t();
-  var cuerpo = h("div", { "class": "bx-vis " + (a ? "ok" : "no") }, [
-    h("div", { "class": "bx-stripes" }),
-    h("div", { "class": "bx-brand", text: "FORJA · BOX" }),
-    h("div", { "class": "bx-vname", text: nombreU() }),
-    h("div", { "class": "bx-vstat", text: a ? a.txt : "SIN ACCESO ACTIVO" }),
-    clk, fch,
-    h("div", { "class": "bx-code", text: "Código " + codigo() }),
-    h("p", { "class": "bx-vhint", text: a ? "Ahora inicia la rutina de box para que el staff lo verifique." : "Paga tu pase en recepción o activa FORJA PRO." }),
-    h("div", { "class": "bx-row" }, [
-      a ? h("button", { "class": "btn btn-molten", type: "button", text: "Iniciar rutina de box", onclick: function () { cerrarOv(); tab = "entrenar"; pintar() } }) : null,
-      h("button", { "class": "btn btn-ghost", type: "button", text: "Cerrar", onclick: cerrarOv })
-    ])
-  ]);
-  abrirOv(cuerpo, true); ovT = setInterval(t, 250);
-}
-
-/* ===================== Panel del staff ===================== */
-function staffLogin() {
-  var pin = h("input", { type: "password", inputmode: "numeric", placeholder: "PIN", autocomplete: "off", "class": "bx-in" });
-  var err = h("div", { "class": "bx-err" });
-  function ir() { var s = BOX.STAFF.filter(function (x) { return x.pin === pin.value })[0]; if (!s) { err.textContent = "PIN incorrecto"; return } panelStaff(s) }
-  pin.addEventListener("keydown", function (e) { if (e.key === "Enter") ir() });
-  abrirOv(h("div", { "class": "bx-modal" }, [h("span", { "class": "eyebrow", text: "Personal del gimnasio" }), h("h3", { text: "Ingresar" }), pin, err, h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Entrar", onclick: ir }), h("button", { "class": "btn btn-ghost", type: "button", text: "Cancelar", onclick: cerrarOv })])]));
-  setTimeout(function () { pin.focus() }, 50);
-}
-function logGym() { return ls.get("forja_boxgym_log", []) }
-function resumenMes() {
-  var d = new Date(), pre = d.getFullYear() + "-" + p2(d.getMonth() + 1), r = {};
-  logGym().filter(function (x) { return x.fecha.indexOf(pre) === 0 }).forEach(function (x) { var o = r[x.tipo] || (r[x.tipo] = { n: 0, m: 0 }); o.n++; o.m += Number(x.monto) || 0 });
-  return r;
-}
-function csvLog() {
-  var rows = [["fecha", "hora", "staff", "codigo", "tipo", "monto", "metodo", "nube"]];
-  logGym().forEach(function (x) { rows.push([x.fecha, x.hora, x.staff, x.codigo, x.tipo, x.monto, x.metodo, x.nube ? "si" : "no"]) });
-  return rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"' }).join(",") }).join("\n");
-}
-function panelStaff(staff) {
-  var cod = h("input", { "class": "bx-in", placeholder: "Código del visitante", value: codigo() });
-  var tipo = h("select", { "class": "bx-in" }, [h("option", { value: "prueba", text: "Clase de prueba (gratis, 1 vez)" }), h("option", { value: "dia", text: "Pase del día" }), h("option", { value: "mes", text: "Mensualidad (30 días)" })]);
-  var monto = h("input", { "class": "bx-in", type: "number", min: "0", placeholder: "Monto cobrado (MXN)", inputmode: "decimal" });
-  var met = h("select", { "class": "bx-in" }, [h("option", { value: "efectivo", text: "Efectivo" }), h("option", { value: "transferencia", text: "Transferencia" }), h("option", { value: "tarjeta", text: "Tarjeta" }), h("option", { value: "otro", text: "Otro" })]);
-  var msg = h("div", { "class": "bx-msg" }), lista = h("div"), res = h("div");
-  function pintaLista() {
-    lista.textContent = ""; res.textContent = "";
-    var t = hoy(), hoyL = logGym().filter(function (x) { return x.fecha === t }).reverse();
-    lista.appendChild(h("h4", { "class": "bx-h", text: "Hoy (" + hoyL.length + ")" }));
-    if (!hoyL.length) lista.appendChild(h("p", { "class": "muted", text: "Sin registros." }));
-    lista.appendChild(h("ul", { "class": "bx-list" }, hoyL.map(function (x) { return h("li", { text: x.hora + " · " + x.codigo + " · " + x.tipo + (x.monto ? " · $" + x.monto : "") + " · " + x.staff + (x.nube ? "" : " · sin sincronizar") }) })));
-    var rm = resumenMes(), ks = Object.keys(rm);
-    res.appendChild(h("h4", { "class": "bx-h", text: "Resumen del mes" }));
-    if (!ks.length) res.appendChild(h("p", { "class": "muted", text: "Sin movimientos." }));
-    res.appendChild(h("ul", { "class": "bx-list" }, ks.map(function (q) { return h("li", { text: q + ": " + rm[q].n + " · $" + rm[q].m }) })));
-  }
-  function registrar() {
-    var c = cod.value.trim(); if (!c) { msg.textContent = "Escribe el código del visitante."; return }
-    var ty = tipo.value;
-    if (ty === "prueba" && logGym().some(function (x) { return x.codigo === c && x.tipo === "prueba" })) { msg.textContent = "Esta persona ya usó su clase de prueba."; return }
-    var d0 = hoy(), hasta = ty === "mes" ? sumaDias(d0, 30) : d0;
-    var pase = { tipo: ty, desde: d0, hasta: hasta, monto: Number(monto.value) || 0, por: staff.nombre, ts: Date.now() };
-    var n = new Date();
-    var reg = { fecha: d0, hora: p2(n.getHours()) + ":" + p2(n.getMinutes()), staff: staff.nombre, codigo: c, tipo: ty, monto: pase.monto, metodo: met.value, nube: false };
-    if (BOX.MODO_PRUEBA && c === codigo()) ls.set("forja_box_pase", pase);
-    msg.textContent = "Registrando…";
-    escribirNube(c, pase).then(function (ok) {
-      reg.nube = ok; var L = logGym(); L.push(reg); ls.set("forja_boxgym_log", L);
-      msg.textContent = "Registrado: " + ty + " para " + c + (ok ? " (sincronizado)." : " (guardado en este dispositivo; la nube aún no está habilitada).");
-      monto.value = ""; pintaLista();
+    var src = VIDEOS[t]; if (!src) return h("div", { "class": "bx-video", text: "Video demostrativo: próximamente" });
+    var po = (window.FORJA_BOX_POSTERS || {})[t] || (src.indexOf("data:") === 0 ? "" : src.replace(/\.mp4$/, ".jpg"));
+    var nota = h("div", { "class": "bx-cap", text: "Video de referencia generado con IA. Tu coach tiene la última palabra." });
+    var v = h("video", { "class": "bx-vid", controls: "controls", playsinline: "", loop: "", preload: "auto", "aria-label": "Video demostrativo: " + t });
+    if (po) v.setAttribute("poster", po);
+    v.muted = true; v.src = aBlob(src);
+    v.addEventListener("error", function () {
+      nota.textContent = "No se pudo cargar el video. Revisa tu conexión o intenta en un momento. ";
+      var rb = h("button", { type: "button", "class": "bx-link", text: "Reintentar", onclick: function () { nota.textContent = "Video de referencia generado con IA. Tu coach tiene la última palabra."; v.src = aBlob(src); try { v.load() } catch (e) { } } });
+      nota.appendChild(rb);
     });
+    setTimeout(function () { if (v.readyState === 0 && !v.error) { try { v.load() } catch (e) { } } }, 3000);
+    return h("div", null, [v, nota]);
   }
-  function copiar() {
-    var t = csvLog();
-    try { navigator.clipboard.writeText(t).then(function () { msg.textContent = "CSV copiado." }, function () { msg.textContent = "No se pudo copiar." }) } catch (e) { msg.textContent = "No se pudo copiar." }
+  function tecCard(g) { var ps = PASOS[g.t]; return h("div", { "class": "bx-card" }, [h("h3", { text: (g.n ? g.n + " · " : "") + g.t }), h("p", { text: g.d }), ps ? h("div", null, [h("div", { "class": "bx-sub", text: "Paso a paso" }), h("ol", { "class": "bx-list" }, ps.map(function (x) { return h("li", { text: x }) }))]) : null, g.c ? h("p", { "class": "muted", text: "Clave: " + g.c }) : null, g.e ? h("p", { "class": "muted", text: "Error común: " + g.e }) : null, videoDe(g.t)]) }
+  function vistaTecnica() {
+    var k = [h("div", { "class": "bx-card" }, [h("h3", { text: "Numeración de golpes" }), h("p", { "class": "muted", text: "Mano adelantada = la del lado que llevas al frente. 1 jab, 2 cruzado, 3 y 4 ganchos, 5 y 6 uppercuts. Así se cantan las combinaciones." })])];
+    k.push(h("h4", { "class": "bx-h", text: "Golpes" })); GOLPES.forEach(function (g) { k.push(tecCard(g)) });
+    k.push(h("h4", { "class": "bx-h", text: "Defensa" })); DEFENSA.forEach(function (g) { k.push(tecCard(g)) });
+    k.push(h("h4", { "class": "bx-h", text: "Juego de pies" })); FOOTWORK.forEach(function (g) { k.push(tecCard(g)) });
+    k.push(h("h4", { "class": "bx-h", text: "Combinaciones por nivel" }));
+    [1, 2, 3].forEach(function (n) { k.push(h("div", { "class": "bx-card" }, [h("h3", { text: "Nivel " + n + " · " + NIVELES[n] }), h("ul", { "class": "bx-list" }, COMBOS[n].map(function (c) { return h("li", { text: c + "  →  " + expl(c) }) }))])) });
+    return k;
   }
-  pintaLista();
-  abrirOv(h("div", { "class": "bx-modal bx-wide" }, [
-    h("span", { "class": "eyebrow", text: "Panel del gimnasio · " + staff.nombre }), h("h3", { text: "Registrar pago o clase" }),
-    cod, tipo, monto, met,
-    h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Registrar", onclick: registrar }), h("button", { "class": "btn btn-ghost", type: "button", text: "Copiar CSV del historial", onclick: copiar }), h("button", { "class": "btn btn-ghost", type: "button", text: "Salir", onclick: cerrarOv })]),
-    msg, lista, res
-  ]));
-}
+  function vistaCoach() {
+    var ult = ls.get("forja_box_ultima", "");
+    var msg = "Hola coach, soy " + nombreU() + " (FORJA). Nivel: " + NIVELES[nivel] + "." + (ult ? " Mi última rutina: " + ult + "." : "") + " Mi duda es: ";
+    var ok = !!BOX.WHATSAPP;
+    return [h("div", { "class": "bx-card" }, [
+      h("h3", { text: "Habla con el coach de box" }),
+      h("p", { text: "¿Dudas con una técnica, una combinación o tu rutina? Escríbele por WhatsApp. Si prefieres una videollamada, se agenda por el mismo chat." }),
+      h("p", { "class": "muted", text: "Coach: " + BOX.COACH }),
+      h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: ok ? "Abrir WhatsApp" : "WhatsApp: por confirmar", disabled: ok ? null : "disabled", onclick: function () { if (ok) window.open("https://wa.me/" + BOX.WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener") } })]),
+      h("p", { "class": "muted", text: "El mensaje ya lleva tu nombre, tu nivel y tu última rutina." })
+    ])];
+  }
+  function vistaGym() {
+    var a = acceso(), G = BOX.GYM;
+    var k = [h("div", { "class": "bx-card" }, [
+      h("span", { "class": "eyebrow", text: "Entrena en persona" }), h("h3", { text: "Gimnasio de box: " + G.nombre }),
+      h("p", { text: "Dirección: " + G.direccion }), h("p", { text: "Horario: " + G.horario }),
+      h("p", { "class": "muted", text: "Propuesta (por confirmar con el gimnasio): primera clase de prueba sin costo, una vez por persona. Después, puedes entrenar mientras tu FORJA PRO esté activo. Si aún no lo tienes, puedes pagar un pase del día (" + BOX.PRECIOS.dia + ") o la mensualidad (" + BOX.PRECIOS.mes + ") directamente en el gimnasio." })
+    ]),
+    h("div", { "class": "bx-card" }, [
+      h("h3", { text: "Cómo se verifica tu acceso" }),
+      h("ul", { "class": "bx-list" }, [h("li", { text: "En el gimnasio te piden abrir FORJA y entrar a Box." }), h("li", { text: "Muestras tu pantalla de acceso: nombre, fecha y hora en vivo." }), h("li", { text: "Si no tienes acceso activo, el staff registra tu pago y se habilita en tu app." })]),
+      h("p", { "class": "muted", text: "Tu estado: " + (a ? a.txt : "sin acceso activo") }),
+      h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Mostrar mi pantalla de acceso", onclick: function () { if (!aceptoResp()) mostrarResp(pantallaVisitante); else pantallaVisitante() } })])
+    ]),
+    h("div", { "class": "bx-foot" }, [h("button", { type: "button", "class": "bx-link", text: "Acceso del personal del gimnasio", onclick: staffLogin })])];
+    return k;
+  }
 
-/* ===================== Montaje ===================== */
-function pintar() {
-  var sec = document.getElementById("view-box"); if (!sec) return;
-  sec.textContent = "";
-  var w = h("div", { "class": "bx-wrap" });
-  if (!BOX.CONFIRMADO) w.appendChild(h("div", { "class": "bx-ribbon", text: "VERSIÓN DE PRUEBA · precios, horarios, dirección y condiciones por confirmar" }));
-  var body;
-  if (E.run) { body = vistaTimer() }
-  else if (E.fin) { body = vistaFin() }
-  else {
-    var tabs = [["entrenar", "Entrenar"], ["tecnica", "Técnica"], ["gimnasio", "Dónde entrenar"], ["coach", "Coach"]];
-    w.appendChild(h("div", { "class": "bx-tabs" }, tabs.map(function (t) { return h("button", { type: "button", "class": t[0] === tab ? "on" : "", text: t[1], onclick: function () { tab = t[0]; pintar() } }) })));
-    body = { entrenar: vistaEntrenar, tecnica: vistaTecnica, gimnasio: vistaGym, coach: vistaCoach }[tab]();
+  /* ===================== Pantalla del visitante ===================== */
+  function pantallaVisitante() {
+    var a = acceso();
+    var clk = h("div", { "class": "bx-clock" }), fch = h("div", { "class": "bx-date", text: (function (t) { return t.charAt(0).toUpperCase() + t.slice(1) })(fechaLarga(hoy())) });
+    function t() { var d = new Date(); clk.textContent = p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) }
+    t();
+    var cuerpo = h("div", { "class": "bx-vis " + (a ? "ok" : "no") }, [
+      h("div", { "class": "bx-stripes" }),
+      h("div", { "class": "bx-brand", text: "FORJA · BOX" }),
+      h("div", { "class": "bx-vname", text: nombreU() }),
+      h("div", { "class": "bx-vstat", text: a ? a.txt : "SIN ACCESO ACTIVO" }),
+      clk, fch,
+      h("div", { "class": "bx-code", text: "Código " + codigo() }),
+      h("p", { "class": "bx-vhint", text: a ? "Ahora inicia la rutina de box para que el staff lo verifique." : "Paga tu pase en recepción o activa FORJA PRO." }),
+      h("div", { "class": "bx-row" }, [
+        a ? h("button", { "class": "btn btn-molten", type: "button", text: "Iniciar rutina de box", onclick: function () { cerrarOv(); tab = "entrenar"; pintar() } }) : null,
+        h("button", { "class": "btn btn-ghost", type: "button", text: "Cerrar", onclick: cerrarOv })
+      ])
+    ]);
+    abrirOv(cuerpo, true); ovT = setInterval(t, 250);
   }
-  body.forEach(function (n) { w.appendChild(n) });
-  w.appendChild(h("p", { "class": "bx-disc", text: "Entrena dentro de tus límites. Si sientes dolor, mareo o falta de aire, detente. Los resultados dependen de cada persona." }));
-  sec.appendChild(w);
-}
-var CSS = "#view-box .bx-wrap{display:flex;flex-direction:column;gap:14px;max-width:760px}" +
-  "#view-box .bx-ribbon{background:rgba(255,196,0,.12);border:1px dashed #d9a400;color:#ffd85e;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.4px}" +
-  "#view-box .bx-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}" +
-  "#view-box .bx-card h3{font-size:20px}#view-box .bx-card p{font-size:14px;line-height:1.45}" +
-  "#view-box .bx-tabs{display:flex;gap:6px;overflow-x:auto}" +
-  "#view-box .bx-tabs button,#view-box .bx-seg button{flex:1;min-width:80px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted-2);font-weight:700;font-size:13px}" +
-  "#view-box .bx-tabs button.on,#view-box .bx-seg button.on{background:var(--orange);color:#0a0f06;border-color:var(--orange)}" +
-  "#view-box .bx-seg{display:flex;gap:6px}" +
-  "#view-box .bx-row{display:flex;gap:10px;flex-wrap:wrap}#view-box .bx-rowb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}" +
-  "#view-box .bx-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}" +
-  "#view-box .bx-meta{font-size:12.5px;color:var(--muted)}" +
-  "#view-box .bx-list{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14px}" +
-  "#view-box .bx-ok{background:rgba(47,208,122,.1);border:1px solid rgba(47,208,122,.4);color:var(--green);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px}" +
-  "#view-box .bx-lock{align-items:center;text-align:center}#view-box .bx-big{font-size:42px}" +
-  "#view-box .bx-h{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-top:6px}" +
-  "#view-box .bx-video{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px}" +
-  "#view-box .bx-step{display:flex;justify-content:space-between;align-items:center;gap:10px}#view-box .bx-step>div{display:flex;align-items:center;gap:12px}" +
-  "#view-box .bx-step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:20px}#view-box .bx-step b{min-width:48px;text-align:center;font-size:18px}" +
-  "#view-box .bx-sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-weight:700;margin:4px 0}.bx-g{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.bx-g .bx-list{font-size:13px}" +
-  "#view-box .bx-foot{text-align:center}#view-box .bx-link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:12px}" +
-  "#view-box .bx-disc{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}" +
-  "#view-box .bx-timer{border-radius:22px;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--surface);border:2px solid var(--line)}" +
-  "#view-box .bx-timer.k-round{border-color:#ff5a3c;background:rgba(255,90,60,.1)}#view-box .bx-timer.k-rest{border-color:#2fd07a;background:rgba(47,208,122,.1)}#view-box .bx-timer.k-warm,#view-box .bx-timer.k-prep{border-color:#ffc400;background:rgba(255,196,0,.08)}#view-box .bx-timer.paused{opacity:.75}" +
-  "#view-box .bx-tag{font-size:13px;letter-spacing:4px;font-weight:800;color:var(--muted-2)}#view-box .bx-cnt{font-size:15px;font-weight:700}" +
-  "#view-box .bx-time{font-size:clamp(84px,24vw,150px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}" +
-  "#view-box .bx-bar{width:100%;height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}#view-box .bx-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s linear}" +
-  "#view-box .bx-name{font-size:22px;font-weight:800}#view-box .bx-tip{font-size:15px;color:var(--muted-2);max-width:480px}#view-box .bx-next{font-size:12.5px;color:var(--muted)}" +
-  "#view-box .bx-vid{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px;background:#000}" +
-  ".bx-ov .bx-list{padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14px}.bx-ov h3{font-size:20px}.bx-ov .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700}" +
-  ".bx-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}" +
-  ".bx-modal{background:var(--surface-solid,#121612);border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;color:var(--text)}.bx-modal.bx-wide{max-width:520px;max-height:92vh;overflow:auto}" +
-  ".bx-chk{display:flex;gap:10px;align-items:center;font-size:14px}.bx-in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--field-bg,#0f130f);color:var(--text);font-size:15px}" +
-  ".bx-err,.bx-msg{font-size:13px;color:#ffb199;min-height:16px}.bx-msg{color:var(--amber,#c4f07a)}" +
-  ".bx-full{padding:0;background:#050a10}.bx-vis{position:relative;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:#fff;overflow:hidden}" +
-  ".bx-vis.ok{background:#0a2a14}.bx-vis.no{background:#2a1010}.bx-stripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 28px,transparent 28px 56px);background-size:200% 100%;animation:bxmove 3s linear infinite}@keyframes bxmove{to{background-position:112px 0}}" +
-  ".bx-vis>*{position:relative}.bx-brand{letter-spacing:6px;font-weight:800;font-size:14px;color:#c4f07a}.bx-vname{font-size:clamp(28px,8vw,48px);font-weight:900}.bx-vstat{font-size:18px;font-weight:700}.bx-clock{font-size:clamp(54px,18vw,110px);font-weight:900;font-variant-numeric:tabular-nums}.bx-date{font-size:16px}.bx-code{font-family:monospace;font-size:15px;opacity:.8}.bx-vhint{font-size:14px;opacity:.85;max-width:380px}";
-var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-var rut = document.getElementById("view-rutinas"), tog = document.getElementById("modeToggle");
-if (!rut || !tog) return;
-st.textContent += "#view-rutinas.bx-on>*:not(.section-head):not(#modeToggle):not(#view-box){display:none!important}#view-rutinas:not(.bx-on) #view-box{display:none}#view-rutinas.bx-on #exCountPill{display:none}";
-var sec = document.createElement("div"); sec.id = "view-box";
-tog.insertAdjacentElement("afterend", sec);
-var bb = document.createElement("button"); bb.className = "mode-btn"; bb.type = "button"; bb.setAttribute("data-box", "1"); bb.title = "Box"; bb.textContent = "\uD83E\uDD4A Box";
-tog.appendChild(bb);
-function abrir() {
-  boxOn = true; rut.classList.add("bx-on");
-  tog.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.toggle("active", b === bb) });
-  leerNube(); pintar();
-}
-function cerrar() { if (!boxOn) return; if (E.run) detener(); boxOn = false; rut.classList.remove("bx-on"); bb.classList.remove("active") }
-bb.addEventListener("click", abrir);
-tog.addEventListener("click", function (e) { if (e.target.closest("[data-mode]")) cerrar() });
-try { new MutationObserver(function () { if (!rut.classList.contains("active")) cerrar() }).observe(rut, { attributes: true, attributeFilter: ["class"] }) } catch (e) { }
-window.addEventListener("hashchange", function () { if (location.hash === "#box") { try { go("rutinas") } catch (e) { } abrir() } });
-window.FORJABox = { pintar: pintar, acceso: acceso, abrir: abrir, _cfg: BOX };
-if (location.hash === "#box") { try { go("rutinas") } catch (e) { } abrir() }
-}) ();
+
+  /* ===================== Panel del staff ===================== */
+  function staffLogin() {
+    var pin = h("input", { type: "password", inputmode: "numeric", placeholder: "PIN", autocomplete: "off", "class": "bx-in" });
+    var err = h("div", { "class": "bx-err" });
+    function ir() { var s = BOX.STAFF.filter(function (x) { return x.pin === pin.value })[0]; if (!s) { err.textContent = "PIN incorrecto"; return } panelStaff(s) }
+    pin.addEventListener("keydown", function (e) { if (e.key === "Enter") ir() });
+    abrirOv(h("div", { "class": "bx-modal" }, [h("span", { "class": "eyebrow", text: "Personal del gimnasio" }), h("h3", { text: "Ingresar" }), pin, err, h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Entrar", onclick: ir }), h("button", { "class": "btn btn-ghost", type: "button", text: "Cancelar", onclick: cerrarOv })])]));
+    setTimeout(function () { pin.focus() }, 50);
+  }
+  function logGym() { return ls.get("forja_boxgym_log", []) }
+  function resumenMes() {
+    var d = new Date(), pre = d.getFullYear() + "-" + p2(d.getMonth() + 1), r = {};
+    logGym().filter(function (x) { return x.fecha.indexOf(pre) === 0 }).forEach(function (x) { var o = r[x.tipo] || (r[x.tipo] = { n: 0, m: 0 }); o.n++; o.m += Number(x.monto) || 0 });
+    return r;
+  }
+  function csvLog() {
+    var rows = [["fecha", "hora", "staff", "codigo", "tipo", "monto", "metodo", "nube"]];
+    logGym().forEach(function (x) { rows.push([x.fecha, x.hora, x.staff, x.codigo, x.tipo, x.monto, x.metodo, x.nube ? "si" : "no"]) });
+    return rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"' }).join(",") }).join("\n");
+  }
+  function panelStaff(staff) {
+    var cod = h("input", { "class": "bx-in", placeholder: "Código del visitante", value: codigo() });
+    var tipo = h("select", { "class": "bx-in" }, [h("option", { value: "prueba", text: "Clase de prueba (gratis, 1 vez)" }), h("option", { value: "dia", text: "Pase del día" }), h("option", { value: "mes", text: "Mensualidad (30 días)" })]);
+    var monto = h("input", { "class": "bx-in", type: "number", min: "0", placeholder: "Monto cobrado (MXN)", inputmode: "decimal" });
+    var met = h("select", { "class": "bx-in" }, [h("option", { value: "efectivo", text: "Efectivo" }), h("option", { value: "transferencia", text: "Transferencia" }), h("option", { value: "tarjeta", text: "Tarjeta" }), h("option", { value: "otro", text: "Otro" })]);
+    var msg = h("div", { "class": "bx-msg" }), lista = h("div"), res = h("div");
+    function pintaLista() {
+      lista.textContent = ""; res.textContent = "";
+      var t = hoy(), hoyL = logGym().filter(function (x) { return x.fecha === t }).reverse();
+      lista.appendChild(h("h4", { "class": "bx-h", text: "Hoy (" + hoyL.length + ")" }));
+      if (!hoyL.length) lista.appendChild(h("p", { "class": "muted", text: "Sin registros." }));
+      lista.appendChild(h("ul", { "class": "bx-list" }, hoyL.map(function (x) { return h("li", { text: x.hora + " · " + x.codigo + " · " + x.tipo + (x.monto ? " · $" + x.monto : "") + " · " + x.staff + (x.nube ? "" : " · sin sincronizar") }) })));
+      var rm = resumenMes(), ks = Object.keys(rm);
+      res.appendChild(h("h4", { "class": "bx-h", text: "Resumen del mes" }));
+      if (!ks.length) res.appendChild(h("p", { "class": "muted", text: "Sin movimientos." }));
+      res.appendChild(h("ul", { "class": "bx-list" }, ks.map(function (q) { return h("li", { text: q + ": " + rm[q].n + " · $" + rm[q].m }) })));
+    }
+    function registrar() {
+      var c = cod.value.trim(); if (!c) { msg.textContent = "Escribe el código del visitante."; return }
+      var ty = tipo.value;
+      if (ty === "prueba" && logGym().some(function (x) { return x.codigo === c && x.tipo === "prueba" })) { msg.textContent = "Esta persona ya usó su clase de prueba."; return }
+      var d0 = hoy(), hasta = ty === "mes" ? sumaDias(d0, 30) : d0;
+      var pase = { tipo: ty, desde: d0, hasta: hasta, monto: Number(monto.value) || 0, por: staff.nombre, ts: Date.now() };
+      var n = new Date();
+      var reg = { fecha: d0, hora: p2(n.getHours()) + ":" + p2(n.getMinutes()), staff: staff.nombre, codigo: c, tipo: ty, monto: pase.monto, metodo: met.value, nube: false };
+      if (BOX.MODO_PRUEBA && c === codigo()) ls.set("forja_box_pase", pase);
+      msg.textContent = "Registrando…";
+      escribirNube(c, pase).then(function (ok) {
+        reg.nube = ok; var L = logGym(); L.push(reg); ls.set("forja_boxgym_log", L);
+        msg.textContent = "Registrado: " + ty + " para " + c + (ok ? " (sincronizado)." : " (guardado en este dispositivo; la nube aún no está habilitada).");
+        monto.value = ""; pintaLista();
+      });
+    }
+    function copiar() {
+      var t = csvLog();
+      try { navigator.clipboard.writeText(t).then(function () { msg.textContent = "CSV copiado." }, function () { msg.textContent = "No se pudo copiar." }) } catch (e) { msg.textContent = "No se pudo copiar." }
+    }
+    pintaLista();
+    abrirOv(h("div", { "class": "bx-modal bx-wide" }, [
+      h("span", { "class": "eyebrow", text: "Panel del gimnasio · " + staff.nombre }), h("h3", { text: "Registrar pago o clase" }),
+      cod, tipo, monto, met,
+      h("div", { "class": "bx-row" }, [h("button", { "class": "btn btn-molten", type: "button", text: "Registrar", onclick: registrar }), h("button", { "class": "btn btn-ghost", type: "button", text: "Copiar CSV del historial", onclick: copiar }), h("button", { "class": "btn btn-ghost", type: "button", text: "Salir", onclick: cerrarOv })]),
+      msg, lista, res
+    ]));
+  }
+
+  /* ===================== Montaje ===================== */
+  function pintar() {
+    var sec = document.getElementById("view-box"); if (!sec) return;
+    sec.textContent = "";
+    var w = h("div", { "class": "bx-wrap" });
+    if (!BOX.CONFIRMADO) w.appendChild(h("div", { "class": "bx-ribbon", text: "VERSIÓN DE PRUEBA · precios, horarios, dirección y condiciones por confirmar" }));
+    var body;
+    if (E.run) { body = vistaTimer() }
+    else if (E.fin) { body = vistaFin() }
+    else {
+      var tabs = [["entrenar", "Entrenar"], ["tecnica", "Técnica"], ["gimnasio", "Dónde entrenar"], ["coach", "Coach"]];
+      w.appendChild(h("div", { "class": "bx-tabs" }, tabs.map(function (t) { return h("button", { type: "button", "class": t[0] === tab ? "on" : "", text: t[1], onclick: function () { tab = t[0]; pintar() } }) })));
+      body = { entrenar: vistaEntrenar, tecnica: vistaTecnica, gimnasio: vistaGym, coach: vistaCoach }[tab]();
+    }
+    body.forEach(function (n) { w.appendChild(n) });
+    w.appendChild(h("p", { "class": "bx-disc", text: "Entrena dentro de tus límites. Si sientes dolor, mareo o falta de aire, detente. Los resultados dependen de cada persona." }));
+    sec.appendChild(w);
+  }
+  var CSS = "#view-box .bx-wrap{display:flex;flex-direction:column;gap:14px;max-width:760px}" +
+    "#view-box .bx-ribbon{background:rgba(255,196,0,.12);border:1px dashed #d9a400;color:#ffd85e;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.4px}" +
+    "#view-box .bx-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}" +
+    "#view-box .bx-card h3{font-size:20px}#view-box .bx-card p{font-size:14px;line-height:1.45}" +
+    "#view-box .bx-tabs{display:flex;gap:6px;overflow-x:auto}" +
+    "#view-box .bx-tabs button,#view-box .bx-seg button{flex:1;min-width:80px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted-2);font-weight:700;font-size:13px}" +
+    "#view-box .bx-tabs button.on,#view-box .bx-seg button.on{background:var(--orange);color:#0a0f06;border-color:var(--orange)}" +
+    "#view-box .bx-seg{display:flex;gap:6px}" +
+    "#view-box .bx-row{display:flex;gap:10px;flex-wrap:wrap}#view-box .bx-rowb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}" +
+    "#view-box .bx-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}" +
+    "#view-box .bx-meta{font-size:12.5px;color:var(--muted)}" +
+    "#view-box .bx-list{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14px}" +
+    "#view-box .bx-ok{background:rgba(47,208,122,.1);border:1px solid rgba(47,208,122,.4);color:var(--green);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px}" +
+    "#view-box .bx-lock{align-items:center;text-align:center}#view-box .bx-big{font-size:42px}" +
+    "#view-box .bx-h{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-top:6px}" +
+    "#view-box .bx-video{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px}" +
+    "#view-box .bx-step{display:flex;justify-content:space-between;align-items:center;gap:10px}#view-box .bx-step>div{display:flex;align-items:center;gap:12px}" +
+    "#view-box .bx-step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:20px}#view-box .bx-step b{min-width:48px;text-align:center;font-size:18px}" +
+    "#view-box .bx-sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-weight:700;margin:4px 0}.bx-g{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.bx-g .bx-list{font-size:13px}" +
+    "#view-box .bx-foot{text-align:center}#view-box .bx-link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:12px}" +
+    "#view-box .bx-disc{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}" +
+    "#view-box .bx-timer{border-radius:22px;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--surface);border:2px solid var(--line)}" +
+    "#view-box .bx-timer.k-round{border-color:#ff5a3c;background:rgba(255,90,60,.1)}#view-box .bx-timer.k-rest{border-color:#2fd07a;background:rgba(47,208,122,.1)}#view-box .bx-timer.k-warm,#view-box .bx-timer.k-prep{border-color:#ffc400;background:rgba(255,196,0,.08)}#view-box .bx-timer.paused{opacity:.75}" +
+    "#view-box .bx-tag{font-size:13px;letter-spacing:4px;font-weight:800;color:var(--muted-2)}#view-box .bx-cnt{font-size:15px;font-weight:700}" +
+    "#view-box .bx-time{font-size:clamp(84px,24vw,150px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}" +
+    "#view-box .bx-bar{width:100%;height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}#view-box .bx-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s linear}" +
+    "#view-box .bx-name{font-size:22px;font-weight:800}#view-box .bx-tip{font-size:15px;color:var(--muted-2);max-width:480px}#view-box .bx-next{font-size:12.5px;color:var(--muted)}" +
+    "#view-box .bx-vid{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px;background:#000}" +
+    ".bx-ov .bx-list{padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14px}.bx-ov h3{font-size:20px}.bx-ov .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700}" +
+    ".bx-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}" +
+    ".bx-modal{background:var(--surface-solid,#121612);border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;color:var(--text)}.bx-modal.bx-wide{max-width:520px;max-height:92vh;overflow:auto}" +
+    ".bx-chk{display:flex;gap:10px;align-items:center;font-size:14px}.bx-in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--field-bg,#0f130f);color:var(--text);font-size:15px}" +
+    ".bx-err,.bx-msg{font-size:13px;color:#ffb199;min-height:16px}.bx-msg{color:var(--amber,#c4f07a)}" +
+    ".bx-full{padding:0;background:#050a10}.bx-vis{position:relative;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:#fff;overflow:hidden}" +
+    ".bx-vis.ok{background:#0a2a14}.bx-vis.no{background:#2a1010}.bx-stripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 28px,transparent 28px 56px);background-size:200% 100%;animation:bxmove 3s linear infinite}@keyframes bxmove{to{background-position:112px 0}}" +
+    ".bx-vis>*{position:relative}.bx-brand{letter-spacing:6px;font-weight:800;font-size:14px;color:#c4f07a}.bx-vname{font-size:clamp(28px,8vw,48px);font-weight:900}.bx-vstat{font-size:18px;font-weight:700}.bx-clock{font-size:clamp(54px,18vw,110px);font-weight:900;font-variant-numeric:tabular-nums}.bx-date{font-size:16px}.bx-code{font-family:monospace;font-size:15px;opacity:.8}.bx-vhint{font-size:14px;opacity:.85;max-width:380px}";
+  var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+  var rut = document.getElementById("view-rutinas"), tog = document.getElementById("modeToggle");
+  if (!rut || !tog) return;
+  st.textContent += "#view-rutinas.bx-on>*:not(.section-head):not(#modeToggle):not(#view-box){display:none!important}#view-rutinas:not(.bx-on) #view-box{display:none}#view-rutinas.bx-on #exCountPill{display:none}";
+  var sec = document.createElement("div"); sec.id = "view-box";
+  tog.insertAdjacentElement("afterend", sec);
+  var bb = document.createElement("button"); bb.className = "mode-btn"; bb.type = "button"; bb.setAttribute("data-box", "1"); bb.title = "Box"; bb.textContent = "\uD83E\uDD4A Box";
+  tog.appendChild(bb);
+  function abrir() {
+    boxOn = true; rut.classList.add("bx-on");
+    tog.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.toggle("active", b === bb) });
+    leerNube(); pintar();
+  }
+  function cerrar() { if (!boxOn) return; if (E.run) detener(); boxOn = false; rut.classList.remove("bx-on"); bb.classList.remove("active") }
+  bb.addEventListener("click", abrir);
+  tog.addEventListener("click", function (e) { if (e.target.closest("[data-mode]")) cerrar() });
+  try { new MutationObserver(function () { if (!rut.classList.contains("active")) cerrar() }).observe(rut, { attributes: true, attributeFilter: ["class"] }) } catch (e) { }
+  window.addEventListener("hashchange", function () { if (location.hash === "#box") { try { go("rutinas") } catch (e) { } abrir() } });
+  window.FORJABox = { pintar: pintar, acceso: acceso, abrir: abrir, _cfg: BOX };
+  if (location.hash === "#box") { try { go("rutinas") } catch (e) { } abrir() }
+})();
