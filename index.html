@@ -2558,7 +2558,20 @@
       letter-spacing: 2px;
       color: #A9C98E;
       text-transform: uppercase;
-      margin-top: 4px
+      margin-top: 4px;
+      max-width: 138px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: normal;
+      line-height: 1.3;
+      overflow-wrap: anywhere
+    }
+
+    @media (max-width: 420px) {
+      .ring-inner .lbl {
+        font-size: 10px;
+        letter-spacing: 1px
+      }
     }
 
     .stat-row {
@@ -9399,7 +9412,10 @@
       const keysR = Object.keys(R);
       const programados = gruposElegidosHoy() || gruposDelSplit();
       // grupos que estas trabajando hoy aunque no toquen por calendario (fin de semana, dia recorrido)
-      const marcados = keysR.filter(k => R[k].ex.some(e => doneToday[e.n]));
+      /* Un ejercicio con el mismo nombre en varios grupos (p. ej. fondos o flexiones) no debe sumar otro grupo:
+         solo cuenta como grupo extra si lo hecho no pertenece ya a los grupos programados. */
+      const nombresProg = new Set(programados.filter(k => R[k]).flatMap(k => R[k].ex.map(e => e.n)));
+      const marcados = keysR.filter(k => !programados.includes(k) && R[k].ex.some(e => doneToday[e.n] && !nombresProg.has(e.n)));
       const groupsHoy = [...new Set([...programados, ...marcados])];
       const exHoy = groupsHoy.flatMap(k => R[k].ex);
       const total = exHoy.length;
