@@ -9171,6 +9171,7 @@
       if (/press frances/.test(n) && !/mochila|botella|ladrillo|mancuerna/.test(n)) return ['press-frances-barra-z', tipo];
       if (/extension/.test(n) && /botella|mochila|nuca/.test(n)) return ['extension-triceps-botella', tipo];
       if (/martillo/.test(n) && /mochila|botella/.test(n)) return ['curl-martillo-mochila', tipo];
+      if (/fondos?.*paralelas/.test(n) && /lastre/.test(n)) return ['fondos-paralelas-lastre', tipo];
       if (/fondos?.*silla|fondos? de tricep/.test(n)) return ['fondos-silla', tipo];
       if (/pike|pica/.test(n)) return ['pike-push-ups', tipo];
       if (/plancha/.test(n) && /mochila|lastre|peso|carga/.test(n)) return ['plancha-mochila', tipo];
