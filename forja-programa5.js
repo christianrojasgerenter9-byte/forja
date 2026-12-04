@@ -181,7 +181,6 @@
     var wl = document.getElementById("weekList");
     if (!wl) return;
     var box = document.getElementById("prog5Box");
-    if (!esPro()) { if (box) box.style.display = "none"; return; }
     if (!box) {
       box = document.createElement("div");
       box.id = "prog5Box";
@@ -189,6 +188,10 @@
       wl.insertAdjacentElement("afterend", box);
     }
     box.style.display = "";
+    if (!esPro()) {
+      box.innerHTML = '<div style="font-size:12px;opacity:.7;line-height:1.5">Programa de 5 días (Empuje, Tirón, Pierna): disponible en modo PRO.</div>';
+      return;
+    }
     var on = activo();
     box.innerHTML =
       '<div class="hoy-chips" style="margin-top:0">' +
