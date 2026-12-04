@@ -177,9 +177,17 @@
     try { renderHome(); } catch (e) { }
   }
 
+  /* Estilo mínimo: en la tira de 7 días no se cortan las palabras a la mitad (solo con el programa activo) */
+  try {
+    var st = document.createElement("style");
+    st.textContent = "#weekList.p5 .week-chip .g{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:9px}";
+    document.head.appendChild(st);
+  } catch (e) { }
+
   function pintaUI() {
     var wl = document.getElementById("weekList");
     if (!wl) return;
+    try { wl.classList.toggle("p5", activo()); } catch (e) { }
     var box = document.getElementById("prog5Box");
     if (!box) {
       box = document.createElement("div");
