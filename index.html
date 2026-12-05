@@ -9185,6 +9185,7 @@
       if (/rueda abdominal|ab wheel|deslizamiento/.test(n)) return ['rueda-abdominal-trapo', tipo];
       if (/elevacion de piernas/.test(n) && !/colgado|barra/.test(n)) return ['elevacion-piernas-pausa', tipo];
       if (/press militar/.test(n) && /barra/.test(n)) return ['press-militar-barra', tipo];
+      if (/arnold/.test(n)) return ['press-arnold-mancuernas', tipo];
       if (/press militar/.test(n) && /mochila|ladrillo/.test(n)) return ['press-militar-mochila', tipo];
       if (/press de hombro/.test(n) && /botella|mochila/.test(n)) return ['press-hombro-botellas', tipo];
       if (/elevaciones? laterales?/.test(n) && /ladrillo/.test(n)) return ['elevaciones-laterales-ladrillos', tipo];
