@@ -9208,6 +9208,11 @@
       if (/pajaros?/.test(n) && !/ladrillo/.test(n)) return ['pajaros-botellas', tipo];
       if (/zancadas?/.test(n) && /mancuerna/.test(n)) return ['zancadas-carga', tipo];
       if (/dominada/.test(n) && !/puerta/.test(n)) return ['dominadas-barra-puerta', tipo];
+      if (/martillo/.test(n) && /mancuerna/.test(n)) return ['curl-martillo-mochila', tipo];
+      if (/remo con barra/.test(n)) return ['remo-inclinado-mochila', tipo];
+      if (/sentadilla con barra/.test(n)) return ['sentadilla-mochila', tipo];
+      if (/hip thrust|puente de gluteo con barra/.test(n)) return ['puente-gluteo-peso', tipo];
+      if (/extension/.test(n) && /tricep/.test(n) && /sobre la cabeza/.test(n)) return ['extension-triceps-botella', tipo];
       if (/remo inclinado/.test(n) && /mochila/.test(n)) return ['remo-inclinado-mochila', tipo];
       if (/sentadilla/.test(n) && /bulgara/.test(n) && /mochila/.test(n)) return ['sentadilla-bulgara-mochila', tipo];
       if (/zancadas? con carga/.test(n)) return ['zancadas-carga', tipo];
