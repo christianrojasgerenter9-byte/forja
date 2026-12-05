@@ -9217,6 +9217,7 @@
       if (/sentadilla/.test(n) && /bulgara/.test(n) && /mochila/.test(n)) return ['sentadilla-bulgara-mochila', tipo];
       if (/zancadas? con carga/.test(n)) return ['zancadas-carga', tipo];
       if (/cristo/.test(n) && /acostado/.test(n)) return ['cristos-mancuernas-acostado', tipo];
+      if (/(apertura|cristo)/.test(n) && /inclinad/.test(n) && /mancuerna/.test(n)) return ['aperturas-mancuernas-banco-inclinado', tipo];
       if (/press de pecho/.test(n) && /ladrillo/.test(n)) return ['press-pecho-mancuernas-ladrillos', tipo];
       if (/press de banca/.test(n) && /barra/.test(n)) return ['press-banca-barra', tipo];
       if (/press inclinado/.test(n) && /barra/.test(n)) return ['press-inclinado-barra', tipo];
