@@ -9201,6 +9201,13 @@
       if (/remo invertido/.test(n) && /pies elevados/.test(n)) return ['remo-invertido-mesa-pies-elevados', tipo];
       if (/remo al menton/.test(n) && /barra/.test(n)) return ['remo-menton-barra', tipo];
       if (/remo al menton/.test(n) && /mochila/.test(n)) return ['remo-menton-mochila', tipo];
+      /* Mismo movimiento con otro implemento: se reutiliza el video que ya existe */
+      if (/curl/.test(n) && /mancuerna/.test(n) && !/martillo|concentrado|sentado|predicador|scott/.test(n)) return ['curl-mancuernas', tipo];
+      if (/press militar/.test(n) && /mancuerna/.test(n)) return ['press-militar-barra', tipo];
+      if (/elevaciones? laterales?/.test(n) && /polea/.test(n)) return ['elevaciones-laterales-mancuernas', tipo];
+      if (/pajaros?/.test(n) && !/ladrillo/.test(n)) return ['pajaros-botellas', tipo];
+      if (/zancadas?/.test(n) && /mancuerna/.test(n)) return ['zancadas-carga', tipo];
+      if (/dominada/.test(n) && !/puerta/.test(n)) return ['dominadas-barra-puerta', tipo];
       if (/remo inclinado/.test(n) && /mochila/.test(n)) return ['remo-inclinado-mochila', tipo];
       if (/sentadilla/.test(n) && /bulgara/.test(n) && /mochila/.test(n)) return ['sentadilla-bulgara-mochila', tipo];
       if (/zancadas? con carga/.test(n)) return ['zancadas-carga', tipo];
