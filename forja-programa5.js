@@ -55,8 +55,8 @@
     brazo: {
       def: { label: "Brazo", ex: [
         E("Curl de bíceps con mancuernas", 3, "8-10", "12"),
-        E("Curl martillo con mancuernas", 2, "10", "12"),
-        E("Extensión de tríceps en polea", 3, "10", "12"),
+        E("Curl martillo con mancuernas (braquial)", 3, "10", "12"),
+        E("Extensión de tríceps en polea", 2, "10", "12"),
         E("Extensión de tríceps en polea sobre la cabeza (cuerda)", 2, "10-12", "15")
       ] }
     },
