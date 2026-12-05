@@ -33,11 +33,10 @@
       ] }
     },
     hombro: {
-      def: { label: "Hombro + tríceps", ex: [
+      def: { label: "Hombro", ex: [
         E("Press militar con mancuernas", 3, "8-10", "12"),
         E("Elevaciones laterales", 4, "12-15", "20"),
-        E("Extensión de tríceps en polea", 3, "10-12", "15"),
-        E("Extensión de tríceps en polea sobre la cabeza (cuerda)", 3, "10-12", "15")
+        E("Pájaros (deltoide posterior)", 3, "12-15", "20")
       ] }
     },
     espalda: {
@@ -45,7 +44,6 @@
         E("Dominadas", 4, "6-10", "12"),
         E("Remo con barra", 4, "8-10", "12"),
         E("Jalón al pecho en polea", 3, "10-12", "15"),
-        E("Remo en polea baja", 3, "10-12", "15"),
         E("Face pull en polea", 3, "15", "20")
       ] },
       4: { label: "Espalda", ex: [
@@ -56,12 +54,10 @@
     },
     brazo: {
       def: { label: "Brazo", ex: [
-        E("Curl de bíceps con mancuernas", 4, "8-10", "12"),
-        E("Curl martillo con mancuernas", 3, "10", "12"),
-        E("Extensión de tríceps en polea", 4, "10", "12"),
-        E("Curl sentado alternado", 3, "10 c/brazo", "12"),
-        E("Curl concentrado con mancuerna", 3, "10 c/brazo", "12"),
-        E("Extensión de tríceps en polea sobre la cabeza (cuerda)", 3, "10-12", "15")
+        E("Curl de bíceps con mancuernas", 3, "8-10", "12"),
+        E("Curl martillo con mancuernas", 2, "10", "12"),
+        E("Extensión de tríceps en polea", 3, "10", "12"),
+        E("Extensión de tríceps en polea sobre la cabeza (cuerda)", 2, "10-12", "15")
       ] }
     },
     pierna: {
