@@ -9168,6 +9168,7 @@
       if (/dominada/.test(n) && /puerta/.test(n)) return ['dominadas-barra-puerta', tipo];
       if (/curl/.test(n) && /concentrado/.test(n) && /botella|mochila/.test(n)) return ['curl-concentrado-botella', tipo];
       if (/curl/.test(n) && /predicador|scott/.test(n)) return ['curl-predicador-scott', tipo];
+      if (/press cerrado/.test(n)) return ['press-cerrado-banca', tipo];
       if (/curl/.test(n) && /sentado/.test(n) && /alternado/.test(n)) return ['curl-sentado-alternado', 'curl-mancuernas', tipo];
       if (/press frances/.test(n) && !/mochila|botella|ladrillo|mancuerna/.test(n)) return ['press-frances-barra-z', tipo];
       if (/extension/.test(n) && /botella|mochila|nuca/.test(n)) return ['extension-triceps-botella', tipo];
