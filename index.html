@@ -9228,6 +9228,7 @@
       if (/press/.test(n) && /mancuerna/.test(n) && /banco plano|de banca/.test(n) && !/inclinado/.test(n)) return ['press-banca-mancuernas', tipo];
       if (/flexion/.test(n) && /lastrad|mochila/.test(n)) return ['flexiones-lastradas-mochila', tipo];
       if (/pantorrilla/.test(n) && /carga/.test(n)) return ['pantorrilla-carga', tipo];
+      if (/pantorrilla/.test(n) && !/carga|escalon|1 pierna|una pierna|sentad/.test(n)) return ['pantorrilla-de-pie', tipo];
       if (/puente de gluteo con peso/.test(n)) return ['puente-gluteo-peso', tipo];
       if (/peso muerto/.test(n) && /una pierna|unilateral/.test(n) && /botella/.test(n)) return ['peso-muerto-una-pierna-botella', tipo];
       if (/peso muerto rumano/.test(n) && !/una pierna|unilateral|botella|mochila/.test(n)) return ['peso-muerto-rumano', tipo];
