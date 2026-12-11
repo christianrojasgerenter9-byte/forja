@@ -6003,6 +6003,28 @@
       box-shadow: var(--glow)
     }
 
+    .ex-conv {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: .15s;
+    }
+
+    .ex-conv:hover {
+      border-color: var(--orange);
+      box-shadow: var(--glow)
+    }
+
     .rest-modal {
       position: fixed;
       inset: 0;
@@ -10657,6 +10679,7 @@
         </button>
         <button class="ex-done ${isDone ? 'is-done' : ''}" data-ex="${e.n}">${isDone ? '✓ Hecho' : 'Marcar completo'}</button>
       </div>
+      <button class="ex-conv" type="button" data-conv>⚖️ Libras ⇄ kilos</button>
       <button class="ex-rest" type="button" data-rest>⏱️ Descanso</button>`;
         g.appendChild(c);
       });
@@ -12934,6 +12957,7 @@
   <script src="forja-rosa.js"></script>
   <script src="forja-box.js"></script>
   <script src="forja-programa5.js"></script>
+  <script src="forja-convertidor.js"></script>
   <link rel="stylesheet" href="forja-tema.css?v=143">
   <div class="calent-ov" id="calentOv" role="dialog" aria-modal="true" aria-label="Calentamiento guiado">
     <div class="co-step" id="coStep"></div>
