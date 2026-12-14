@@ -8626,6 +8626,8 @@
     };
     CALI_INFO['Burpees (finisher)'] = { q: 'Bajas al piso, haces una lagartija, regresas los pies y saltas. Es el ejercicio para cerrar quemando.', m: 'Todo el cuerpo y cardio', p: ['De pie, baja y pon las manos en el piso.', 'Lanza los pies atrás a plancha y haz una lagartija.', 'Regresa los pies a las manos.', 'Salta con los brazos arriba.'], e: 'Hundir la cadera en la plancha.', f: 'Sin lagartija y sin salto: solo baja, plancha y sube.' };
     CALI_INFO['Sentadilla isométrica en pared'] = { q: 'Recargado en la pared, te quedas como sentado en una silla invisible.', m: 'Piernas', p: ['Espalda pegada a la pared.', 'Baja hasta que las rodillas queden a 90°.', 'Rodillas encima de los tobillos.', 'Aguanta.'], e: 'Apoyar las manos en las piernas.', f: 'Sube un poco la cadera.' };
+    CALI_INFO['Curl concentrado con mancuerna (codo apoyado en la pierna)'] = { q: 'Sentado, con el codo apoyado en la parte de adentro del muslo, subes la mancuerna con un solo brazo. El muslo no deja que el brazo se mueva, así trabaja solo el bíceps.', m: 'Bíceps', p: ['Siéntate en la orilla del banco con las piernas abiertas.', 'Apoya el codo en la parte de adentro del muslo, del mismo lado.', 'Sube la mancuerna hacia el hombro sin despegar el codo.', 'Aprieta arriba 1 segundo y baja lento hasta casi estirar.', 'Termina las repeticiones y cambia de brazo.'], e: 'Mover el hombro o balancear el cuerpo para subir.', f: 'Usa menos peso y sube más lento.' };
+    CALI_INFO['Curl de bíceps en polea baja'] = { q: 'De pie frente a la polea, con el cable abajo, subes la barra (o la cuerda) desde los muslos hasta el pecho. El cable mantiene tensión en todo el recorrido.', m: 'Bíceps', p: ['Pon el carro de la polea hasta abajo y engancha la barra recta o la cuerda.', 'Párate cerca, agarre con las palmas hacia arriba y brazos estirados.', 'Sube la barra hasta el pecho con los codos pegados al cuerpo.', 'Aprieta arriba y baja lento sin soltar de golpe.'], e: 'Echar la espalda atrás o despegar los codos para subir.', f: 'Baja el peso de la columna y da un paso más cerca de la polea.' };
     function caliInfo(n) { return CALI_INFO[n] || null; }
 
     /* ===================== RUTINAS ENFOCADAS (SOLO PRO) ===================== */
@@ -8647,7 +8649,8 @@
           { n: 'Curl martillo con mancuernas', s: 4, r: '8', max: '10' },
           { n: 'Press francés con barra Z', s: 4, r: '6-8', max: '10' },
           { n: 'Fondos en paralelas con lastre', s: 4, r: '8', max: '10' },
-          { n: 'Curl predicador (banca Scott)', s: 3, r: '8', max: '10' },
+          { n: 'Curl concentrado con mancuerna (codo apoyado en la pierna)', s: 3, r: '8-10 c/brazo', max: '12' },
+          { n: 'Curl de bíceps en polea baja', s: 3, r: '10', max: '12' },
           { n: 'Press cerrado en banca', s: 3, r: '6-8', max: '10' },
           { n: 'Curl sentado en banco inclinado con mancuernas', s: 3, r: '8-10', max: '12' },
         ]
@@ -9190,6 +9193,7 @@
       if (/dominada/.test(n) && /puerta/.test(n)) return ['dominadas-barra-puerta', tipo];
       if (/curl/.test(n) && /concentrado/.test(n) && /botella|mochila/.test(n)) return ['curl-concentrado-botella', tipo];
       if (/curl/.test(n) && /predicador|scott/.test(n)) return ['curl-predicador-scott', tipo];
+      if (/curl/.test(n) && /concentrado/.test(n) && /mancuerna/.test(n)) return ['curl-mancuernas', tipo];
       if (/press cerrado/.test(n)) return ['press-cerrado-banca', tipo];
       if (/curl/.test(n) && /sentado/.test(n) && /alternado/.test(n)) return ['curl-sentado-alternado', 'curl-mancuernas', tipo];
       if (/press frances/.test(n) && !/mochila|botella|ladrillo|mancuerna/.test(n)) return ['press-frances-barra-z', tipo];
