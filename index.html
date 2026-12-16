@@ -23,6 +23,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
   <script src="forja-racha.js"></script>
+  <script src="forja-calent-anim.js"></script>
   <style>
     /* ============================================================
    FORJA — App de entrenamiento
@@ -903,6 +904,48 @@
 
     .calent-ov .co-btns .co-x {
       color: var(--muted)
+    }
+
+    /* Figura animada de cada movimiento del calentamiento (forja-calent-anim.js) */
+    .calent-ov {
+      overflow-y: auto
+    }
+
+    .calent-ov .co-n,
+    .calent-ov .co-c {
+      max-width: min(420px, 100%);
+      overflow-wrap: anywhere
+    }
+
+    .calent-ov .co-fig {
+      width: clamp(120px, min(46vw, 26vh), 230px);
+      aspect-ratio: 84 / 104;
+      color: var(--orange);
+      flex: none
+    }
+
+    .calent-ov .co-fig svg,
+    .calent-ls .cl-fig svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .calent-ov .co-fig .cf-halo {
+      stroke: #050A10
+    }
+
+    .calent-ls .cl-fig {
+      display: inline-block;
+      width: 15px;
+      height: 19px;
+      vertical-align: -5px;
+      margin-right: 5px;
+      color: var(--orange)
+    }
+
+    .calent-ls .cl-fig .cf-halo {
+      stroke: var(--surface)
     }
 
     .fjcal-day.descansomarcado {
@@ -10522,10 +10565,20 @@
       box.innerHTML = '<div class="calent-top"><div><div class="calent-t">🔥 Calentamiento <span>· 3 min</span></div>' +
         '<div class="calent-d">' + (hecho ? 'Listo por hoy ✓ Ya puedes darle a la rutina.' : '6 movimientos de 30 s, sin peso. Te guía con cuenta regresiva.') + '</div></div>' +
         '<button type="button" class="calent-go" id="calentGo">' + (hecho ? 'Repetir' : 'Empezar calentamiento') + '</button></div>' +
-        '<div class="calent-ls">' + L.map(m => '<span>' + m.n + '</span>').join('') + '</div>';
+        '<div class="calent-ls">' + L.map(m => '<span>' + (calentAnimOk(m.n) ? '<i class="cl-fig" aria-hidden="true"></i>' : '') + m.n + '</span>').join('') + '</div>';
       document.getElementById('calentGo').onclick = () => calentIniciar(L);
+      try { box.querySelectorAll('.calent-ls span').forEach((sp, j) => { const f = sp.querySelector('.cl-fig'); if (f) window.FORJA_CALENT_ANIM.montar(f, L[j].n, { mini: true, desfase: j * 350 }); }); } catch (x) { }
     }
     let calentEst = null;
+    function calentAnimOk(n) { try { return !!(window.FORJA_CALENT_ANIM && window.FORJA_CALENT_ANIM.tiene(n)); } catch (x) { return false; } }
+    /* Si la página quedó más ancha que la pantalla, el calentamiento se ajusta a lo que sí se ve */
+    function calentAjusteAncho() {
+      const ov = document.getElementById('calentOv'); if (!ov) return;
+      ov.style.left = ''; ov.style.right = ''; ov.style.width = '';
+      if (!ov.classList.contains('open')) return;
+      const vv = window.visualViewport, w = vv ? vv.width : document.documentElement.clientWidth;
+      if (w && ov.getBoundingClientRect().width > w + 1) { ov.style.right = 'auto'; ov.style.left = (vv ? vv.offsetLeft : 0) + 'px'; ov.style.width = w + 'px'; }
+    }
     function calentBeep(f, d) {
       try {
         const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain();
@@ -10539,6 +10592,7 @@
       document.getElementById('coStep').textContent = prep ? 'Prepárate' : 'Movimiento ' + (e.i + 1) + ' de ' + e.L.length;
       document.getElementById('coDots').innerHTML = e.L.map((x, j) => '<i class="' + (j < e.i || (j === e.i && !prep) ? 'on' : '') + '"></i>').join('');
       document.getElementById('coN').textContent = m.n;
+      try { const f = document.getElementById('coFig'); if (f) { const ok = calentAnimOk(m.n) && window.FORJA_CALENT_ANIM.montar(f, m.n); f.style.display = ok ? '' : 'none'; if (ok) window.FORJA_CALENT_ANIM.pausa(f, !!e.pausa); } } catch (x) { }
       document.getElementById('coC').textContent = m.c;
       document.getElementById('coT').textContent = e.t;
       const sg = e.L[e.i + 1]; document.getElementById('coSig').textContent = prep ? 'Empieza en…' : (sg ? 'Sigue: ' + sg.n : 'Último movimiento');
@@ -10567,12 +10621,14 @@
       try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (calentEst) calentEst.wl = w; else w.release(); }).catch(() => { }); } catch (e) { }
       calentEst.iv = setInterval(calentTick, 1000);
       document.getElementById('calentOv').classList.add('open');
+      calentAjusteAncho();
       calentPintar();
     }
     function calentFin(completo, silencio) {
       const e = calentEst; if (e) { clearInterval(e.iv); try { e.wl && e.wl.release(); } catch (x) { } }
       calentEst = null;
       const ov = document.getElementById('calentOv'); if (ov) ov.classList.remove('open');
+      try { const f = document.getElementById('coFig'); if (f && window.FORJA_CALENT_ANIM) window.FORJA_CALENT_ANIM.quitar(f); calentAjusteAncho(); } catch (x) { }
       if (completo) {
         const d = load('forja_calent_dia', {}); d[hoyKey()] = 1; save('forja_calent_dia', d);
         calentBeep(880, .2); setTimeout(() => calentBeep(1180, .4), 220);
@@ -10587,6 +10643,9 @@
       b('coPausa').onclick = () => { if (calentEst) { calentEst.pausa = !calentEst.pausa; calentPintar(); } };
       b('coSaltar').onclick = () => { if (!calentEst) return; if (calentEst.prep) { calentEst.prep = false; calentEst.t = CALENT_SEG; calentPintar(); } else calentSiguiente(); };
       b('coSalir').onclick = () => calentFin(false);
+      const aj = () => { if (calentEst) calentAjusteAncho(); };
+      try { if (window.visualViewport) window.visualViewport.addEventListener('resize', aj); } catch (x) { }
+      window.addEventListener('resize', aj); window.addEventListener('orientationchange', aj);
     }
     function renderExercises() {
       const g = document.getElementById('exGrid'); g.innerHTML = '';
@@ -12966,6 +13025,7 @@
   <div class="calent-ov" id="calentOv" role="dialog" aria-modal="true" aria-label="Calentamiento guiado">
     <div class="co-step" id="coStep"></div>
     <div class="co-dots" id="coDots"></div>
+    <div class="co-fig" id="coFig" aria-hidden="true"></div>
     <div class="co-n" id="coN"></div>
     <div class="co-c" id="coC"></div>
     <div class="co-t" id="coT">30</div>
