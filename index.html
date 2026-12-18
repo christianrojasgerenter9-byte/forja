@@ -7696,7 +7696,7 @@
   <div class="modal-bg" id="recModal">
     <div class="pro-modal">
       <div class="rec-trofeo">🏆</div>
-      <div class="pro-tagline">¡NUEVO RÉCORD!</div>
+      <div class="pro-tagline" id="recTit">¡NUEVO RÉCORD!</div>
       <div class="rec-ej" id="recEj"></div>
       <div class="rec-val" id="recVal"></div>
       <div class="rec-ant" id="recAnt"></div>
@@ -8176,6 +8176,7 @@
        Un drop set vive dentro de la ultima serie: la caida 1 es la serie normal al fallo
        y las siguientes bajan el peso. Todas suman volumen, pero cuentan como 1 serie. */
     let dropRun = {};   /* {ejercicio: numero de caida en curso} — solo en memoria */
+    let recDrop = {};   /* {ejercicio: récord logrado dentro del drop set, se celebra al terminar} — solo en memoria */
     let chipNuevo = null;  /* {ex,i} la ultima serie agregada: se anima al aparecer */
     let dropTipVisto = load('forja_droptip', 0);
 
@@ -10074,7 +10075,9 @@
     })();
     /* ===== Nuevo récord: celebrar, compartir y retar a un amigo =====
        Solo cuenta si ya había historial de ese ejercicio (la primera vez no es récord).
-       Con peso: más kilos que nunca. Sin peso: más repeticiones que nunca.
+       Récord de peso: más kilos que nunca (manda sobre el de reps si pasan los dos en la misma serie).
+       Récord de reps: con el mismo peso o más, más repeticiones que tu mejor serie con ese peso o más.
+       Sin peso: más repeticiones que nunca. Cuentan las series normales y las del drop set.
        Máximo una celebración por ejercicio al día. */
     const URL_FORJA = 'https://christianrojasgerenter9-byte.github.io/forja/';
     let recActual = null;
@@ -10082,23 +10085,31 @@
       try {
         const celebrados = load('forja_rec_dia', {});
         if (celebrados[ex] === hoyKey()) return null;
-        const prev = []; Object.keys(series).forEach(f => (series[f][ex] || []).forEach(x => { if (!x.d || x.d === 1) prev.push(x); }));
+        const todas = []; Object.keys(series).forEach(f => (series[f][ex] || []).forEach(x => todas.push(x)));
+        const prev = todas.filter(x => !x.d || x.d === 1);
         if (peso) {
           const pesos = prev.map(x => x.p).filter(v => v > 0); if (prs[ex]) pesos.push(+prs[ex]);
           if (!pesos.length) return null;
-          const max = Math.max(...pesos); if (peso <= max) return null;
-          return { ex, val: txtCarga(ex, peso) + ' × ' + reps, ant: 'Antes: ' + txtCarga(ex, max), corto: txtCarga(ex, peso) + ' × ' + reps };
+          const max = Math.max(...pesos);
+          if (peso > max) return { ex, tipo: 'peso', tit: '¡NUEVO RÉCORD DE PESO!', val: txtCarga(ex, peso) + ' × ' + reps, ant: 'Antes: ' + txtCarga(ex, max), corto: txtCarga(ex, peso) + ' × ' + reps };
+          /* Récord de reps: tu mejor serie con este peso o más */
+          const igualOMas = todas.filter(x => x.p > 0 && x.p >= peso - 0.01 && +x.r > 0);
+          if (!igualOMas.length) return null;
+          const mejor = igualOMas.reduce((a, b) => (+b.r > +a.r || (+b.r === +a.r && b.p > a.p)) ? b : a);
+          if (reps <= +mejor.r) return null;
+          return { ex, tipo: 'reps', tit: '¡NUEVO RÉCORD DE REPS!', val: txtCarga(ex, peso) + ' × ' + reps, ant: 'Antes: ' + txtCarga(ex, mejor.p, mejor) + ' × ' + mejor.r, corto: reps + ' reps con ' + txtCarga(ex, peso) };
         }
-        const sin = prev.filter(x => !x.p).map(x => +x.r).filter(v => v > 0);
+        const sin = todas.filter(x => !x.p).map(x => +x.r).filter(v => v > 0);
         if (!sin.length) return null;
         const max = Math.max(...sin); if (reps <= max) return null;
-        return { ex, val: reps + ' repeticiones', ant: 'Antes: ' + max + ' repeticiones', corto: reps + ' reps' };
+        return { ex, tipo: 'reps', tit: '¡NUEVO RÉCORD DE REPS!', val: reps + ' repeticiones', ant: 'Antes: ' + max + ' repeticiones', corto: reps + ' reps' };
       } catch (e) { return null; }
     }
     function mostrarRecord(r) {
       recActual = r;
       try { document.getElementById('recRedMsg').textContent = ''; } catch (e) { }
       const c = load('forja_rec_dia', {}); c[r.ex] = hoyKey(); save('forja_rec_dia', c);
+      document.getElementById('recTit').textContent = r.tit || '¡NUEVO RÉCORD!';
       document.getElementById('recEj').textContent = r.ex;
       document.getElementById('recVal').textContent = r.val;
       document.getElementById('recAnt').textContent = r.ant;
@@ -10115,7 +10126,7 @@
       const T = (t, y, f, c) => { x.font = f; x.fillStyle = c; let s = 72; while (x.measureText(t).width > W - 120 && s > 20) { s -= 4; x.font = f.replace(/\d+px/, s + 'px'); } x.fillText(t, W / 2, y); };
       T('FORJA', 360, '900 64px ' + BK, '#F5F3FA');
       x.font = '120px ' + BD; x.fillText('🏆', W / 2, 560);
-      T('¡NUEVO RÉCORD!', 730, '900 96px ' + BK, '#FF6A2B');
+      T(r.tit || '¡NUEVO RÉCORD!', 730, '900 96px ' + BK, '#FF6A2B');
       T(r.ex, 880, '700 56px ' + BD, '#F5F3FA');
       T(r.val, 980, '900 120px ' + BK, '#F5F3FA');
       T(r.ant, 1150, '700 44px ' + BD, '#B9B4C8');
@@ -10147,7 +10158,7 @@
           if (cache.r !== recActual) { cache = { r: recActual, blob: await imagenRecord(recActual) }; }
           const blob = cache.blob, file = new File([blob], 'record-forja.jpg', { type: 'image/jpeg' });
           const link = linkReto(recActual);
-          const texto = '¡Nuevo récord en ' + recActual.ex + ': ' + recActual.corto + '! 💪 ¿Lo superas? Entrena conmigo en FORJA ' + link + ' #FORJA #fitnessencasa';
+          const texto = '¡Nuevo récord' + (recActual.tipo === 'reps' ? ' de reps' : recActual.tipo === 'peso' ? ' de peso' : '') + ' en ' + recActual.ex + ': ' + recActual.corto + '! 💪 ¿Lo superas? Entrena conmigo en FORJA ' + link + ' #FORJA #fitnessencasa';
           try { await navigator.clipboard.writeText(texto); } catch (e) { }
           const puedeArchivo = navigator.canShare && navigator.canShare({ files: [file] });
           if (puedeArchivo) {
@@ -10165,7 +10176,7 @@
       m.querySelectorAll('.rec-red').forEach(b => b.onclick = () => compartirEn(b.dataset.red, b));
       document.getElementById('recReto').onclick = () => {
         if (!recActual) return;
-        const t = '¡Rompí mi récord en ' + recActual.ex + ': ' + recActual.corto + '! 💪 ¿Te atreves a superarlo? Acepta el reto en FORJA: ' + linkReto(recActual);
+        const t = '¡Rompí mi récord' + (recActual.tipo === 'reps' ? ' de reps' : recActual.tipo === 'peso' ? ' de peso' : '') + ' en ' + recActual.ex + ': ' + recActual.corto + '! 💪 ¿Te atreves a superarlo? Acepta el reto en FORJA: ' + linkReto(recActual);
         window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
       };
     })();
@@ -10827,6 +10838,8 @@
         if (!reps) { cr.focus(); return false; }
         const peso = parseFloat(String(cp.value).replace(',', '.'));
         const nivel = dropRun[k] || 1;
+        /* Récord dentro del drop set: se guarda y se celebra al terminar el reto, para no cortar la cadena */
+        if (!recDrop[k]) { const r = detectarRecord(k, isNaN(peso) || peso <= 0 ? null : peso, reps); if (r) recDrop[k] = r; }
         agregarSerie(k, isNaN(peso) ? null : peso, reps, nivel);
         chipNuevo = { ex: k, i: seriesHoy(k).length - 1 };
         dropRun[k] = nivel + 1;
@@ -10845,6 +10858,8 @@
         const cr = g.querySelector('[data-dp="' + CSS.escape(k) + '"][data-f="r"]');
         if (cr && parseInt(cr.value, 10)) guardarCaida(k);
         delete dropRun[k];
+        const recFin = recDrop[k]; delete recDrop[k];
+        if (recFin) setTimeout(() => mostrarRecord(recFin), 350);
         if (!dropTipVisto) { dropTipVisto = 1; save('forja_droptip', 1); }
         const objetivo = parseInt((exset[k] && exset[k].s) ?? 0, 10);
         if (objetivo && seriesEfectivas(k) >= objetivo && !doneToday[k]) {
