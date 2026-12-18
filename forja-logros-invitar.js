@@ -600,6 +600,9 @@
     invitar: invitarNativo,
     whatsapp: invitarWhatsApp,
     copiar: copiarEnlace,
-    actualizar: actualizarUI
+    actualizar: actualizarUI,
+    /* Retos repinta su sección completa al abrirla o cambiar de pestaña y borra la tarjeta:
+       forja-retos.js llama esto al terminar de pintar para volver a ponerla */
+    montar: function () { return montarEnLogros(false); }
   };
 })();

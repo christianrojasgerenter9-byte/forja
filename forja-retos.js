@@ -274,6 +274,8 @@ function pintar(){
   wrap.appendChild(nav);
   wrap.appendChild({retos:vistaRetos,progreso:vistaProgreso,mundo:vistaMundo,amigos:vistaAmigos,logros:vistaLogros}[tab](C0));
   sec.appendChild(wrap);
+  /* La tarjeta de invitar amigos vive en esta sección: al repintar se borra, así que se vuelve a montar */
+  try{if(window.FORJAInvitarLogros&&window.FORJAInvitarLogros.montar)window.FORJAInvitarLogros.montar()}catch(e){}
 }
 
 /* ---------- montaje: estilo, sección y botones de navegación ---------- */
