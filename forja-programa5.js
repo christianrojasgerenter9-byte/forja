@@ -36,7 +36,9 @@
       def: { label: "Hombro", ex: [
         E("Press militar con mancuernas", 3, "8-10", "12"),
         E("Elevaciones laterales", 4, "12-15", "20"),
-        E("Pájaros (deltoide posterior)", 3, "12-15", "20")
+        E("Elevaciones frontales", 3, "10-12", "15"),
+        E("Pájaros (deltoide posterior)", 3, "12-15", "20"),
+        E("Fondos en paralelas (torso vertical)", 3, "8-10", "12")
       ] }
     },
     espalda: {
