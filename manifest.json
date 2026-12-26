@@ -9,7 +9,7 @@
   "id": "/forja/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050A10",
+  "background_color": "#000000",
   "theme_color": "#050A10",
   "categories": ["health", "fitness", "lifestyle"],
   "icons": [
