@@ -14,7 +14,7 @@ var vistaAct="semana", estado={cargando:false,lista:[],err:null,t:0};
 
 var CSS="#view-retos .mu-sub{display:flex;gap:6px;margin-bottom:12px}"+
 "#view-retos .mu-sub button{border:1px solid var(--line);background:transparent;color:var(--text);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}"+
-"#view-retos .mu-sub button[aria-pressed=true]{background:var(--molten);color:#06120a;border-color:transparent}"+
+"#view-retos .mu-sub button[aria-pressed=true]{background:var(--molten);color:#171717;border-color:transparent}"+
 "#view-retos .mu-row{display:grid;grid-template-columns:34px 38px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}"+
 "#view-retos .mu-row:last-child{border-bottom:0}"+
 "#view-retos .mu-row.yo{background:var(--molten-soft);border-radius:12px;border-bottom-color:transparent}"+

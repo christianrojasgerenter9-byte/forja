@@ -142,8 +142,8 @@ css.textContent=`
 .fd-vacio{font-size:13px;color:var(--muted)}
 .fd-add{align-self:flex-start;padding:12px 20px;border-radius:99px;background:var(--molten);color:#fff;font-weight:800;font-size:14px}
 .fd-add:active{transform:scale(.97)}
-.meal-comi{margin:0 18px 16px;width:calc(100% - 36px);padding:10px;border-radius:99px;border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;background:rgba(47,208,122,.08)}
-.meal-comi.ok{background:var(--green);color:#04210F}
+.meal-comi{margin:0 18px 16px;width:calc(100% - 36px);padding:10px;border-radius:99px;border:1px solid var(--green);color:var(--green);font-weight:800;font-size:13px;background:rgba(178,178,178,.08)}
+.meal-comi.ok{background:var(--green);color:#242424}
 .fd-bg{position:fixed;inset:0;z-index:9000;background:rgba(2,6,10,.72);display:flex;align-items:flex-end;justify-content:center}
 .fd-sh{width:100%;max-width:520px;max-height:88vh;background:var(--surface-solid);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px 22px;display:flex;flex-direction:column;gap:12px}
 @media(min-width:700px){.fd-bg{align-items:center}.fd-sh{border-radius:22px}}

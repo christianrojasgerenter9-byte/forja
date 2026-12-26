@@ -14,7 +14,7 @@ const edad=()=>{ const v=parseInt((document.getElementById('cAge')||{}).value,10
 const fcMax=()=>220-edad();
 const ZONAS=[
   {z:1,n:'Calentamiento',c:'#8FB8CC'},
-  {z:2,n:'Quema grasa',c:'#3fbf7f'},
+  {z:2,n:'Quema grasa',c:'#ABABAB'},
   {z:3,n:'Aeróbico',c:'#1F9BC4'},
   {z:4,n:'Intenso',c:'#e8a13a'},
   {z:5,n:'Máximo',c:'#e05656'}];

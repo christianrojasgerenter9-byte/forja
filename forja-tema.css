@@ -1,32 +1,38 @@
 /* ============================================================
-   FORJA — Tema "Hierro y fuego verde"
-   Marcos de metal oxidado + brillo verde tóxico.
-   Fondo negro liso; botones negros con contorno blanco.
+   FORJA — Tema "Noche"
+   Cielo de noche negro con estrellas; blanco y negro, sin verde;
+   botones negros con contorno blanco.
    ============================================================ */
 :root{
   --bg:#000000;
-  --surface:rgba(16,20,17,.78);
-  --surface-2:rgba(26,32,26,.82);
-  --surface-solid:#121612;
-  --field-bg:#0F130F;
-  --line:#3B4138;
-  --text:#E6EBDD;
-  --muted:#AEB8A2;
-  --muted-2:#C3CCB6;
-  --orange:#8EE04A;
-  --magenta:#4E8A22;
-  --amber:#C4F07A;
-  --green:#8EE04A;
-  --molten:linear-gradient(180deg,#6FA62E 0%,#3F6E17 100%);
-  --molten-soft:linear-gradient(180deg,rgba(142,224,74,.16),rgba(63,110,23,.14));
-  --glow:0 0 18px rgba(142,224,74,.35);
+  --surface:rgba(19,19,19,.78);
+  --surface-2:rgba(30,30,30,.82);
+  --surface-solid:#151515;
+  --field-bg:#121212;
+  --line:#3F3F3F;
+  --text:#ECECEC;
+  --muted:#B4B4B4;
+  --muted-2:#C8C8C8;
+  --orange:#CCCCCC;
+  --magenta:#848484;
+  --amber:#E3E3E3;
+  --green:#CCCCCC;
+  --molten:linear-gradient(180deg,#9E9E9E 0%,#6D6D6D 100%);
+  --molten-soft:linear-gradient(180deg,rgba(204,204,204,.16),rgba(109,109,109,.14));
+  --glow:0 0 18px rgba(204,204,204,.35);
   --metal:linear-gradient(145deg,#8C8A80 0%,#3A3C37 22%,#6E6A5E 45%,#2C2E2A 62%,#7A7466 82%,#3D3F39 100%);
   --metal-in:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 22px rgba(0,0,0,.55);
 }
 
-/* ---------- Fondo: negro liso (antes: vitral verde del estreno de Dr. Doom) ---------- */
+/* ---------- Fondo: cielo de noche negro con estrellas (antes: vitral verde del estreno de Dr. Doom) ----------
+   Tres capas de estrellas en SVG que se repiten a distintos tamaños para que no se note el patrón.
+   Es una imagen fija: no se anima ni se vuelve a pintar al hacer scroll. */
 body{background:#000}
-body::before{background:#000 !important}
+body::before{background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='331'%3E%3Ccircle cx='21.7' cy='328.8' r='0.74' fill='%23DCE8FF' fill-opacity='0.38'/%3E%3Ccircle cx='32.2' cy='235.3' r='0.49' fill='%23FFFFFF' fill-opacity='0.37'/%3E%3Ccircle cx='50.7' cy='6.2' r='0.75' fill='%23DCE8FF' fill-opacity='0.44'/%3E%3Ccircle cx='20.4' cy='234.6' r='0.67' fill='%23FFF4DC' fill-opacity='0.45'/%3E%3Ccircle cx='64.0' cy='247.2' r='0.71' fill='%23DCE8FF' fill-opacity='0.45'/%3E%3Ccircle cx='300.6' cy='76.4' r='0.64' fill='%23FFFFFF' fill-opacity='0.42'/%3E%3Ccircle cx='127.4' cy='213.9' r='0.76' fill='%23FFFFFF' fill-opacity='0.62'/%3E%3Ccircle cx='69.5' cy='156.4' r='0.67' fill='%23FFFFFF' fill-opacity='0.69'/%3E%3Ccircle cx='29.0' cy='2.7' r='0.63' fill='%23FFFFFF' fill-opacity='0.64'/%3E%3Ccircle cx='235.6' cy='54.6' r='0.69' fill='%23FFFFFF' fill-opacity='0.56'/%3E%3Ccircle cx='31.3' cy='105.0' r='0.71' fill='%23FFFFFF' fill-opacity='0.55'/%3E%3Ccircle cx='37.9' cy='126.1' r='0.71' fill='%23FFF4DC' fill-opacity='0.64'/%3E%3Ccircle cx='65.3' cy='152.7' r='0.73' fill='%23DCE8FF' fill-opacity='0.62'/%3E%3Ccircle cx='30.9' cy='64.6' r='0.64' fill='%23FFFFFF' fill-opacity='0.37'/%3E%3Ccircle cx='243.3' cy='135.2' r='0.78' fill='%23FFF4DC' fill-opacity='0.65'/%3E%3Ccircle cx='91.4' cy='289.5' r='0.71' fill='%23FFFFFF' fill-opacity='0.74'/%3E%3Ccircle cx='0.9' cy='127.2' r='0.68' fill='%23DCE8FF' fill-opacity='0.6'/%3E%3Ccircle cx='303.3' cy='126.7' r='0.61' fill='%23FFFFFF' fill-opacity='0.48'/%3E%3Ccircle cx='203.4' cy='93.5' r='0.5' fill='%23DCE8FF' fill-opacity='0.72'/%3E%3Ccircle cx='29.3' cy='287.7' r='0.48' fill='%23FFFFFF' fill-opacity='0.44'/%3E%3Ccircle cx='165.4' cy='110.1' r='0.66' fill='%23FFFFFF' fill-opacity='0.46'/%3E%3Ccircle cx='80.6' cy='330.1' r='0.77' fill='%23DCE8FF' fill-opacity='0.53'/%3E%3Ccircle cx='112.4' cy='322.5' r='0.68' fill='%23DCE8FF' fill-opacity='0.4'/%3E%3Ccircle cx='211.6' cy='109.0' r='0.64' fill='%23DCE8FF' fill-opacity='0.66'/%3E%3Ccircle cx='329.2' cy='179.3' r='0.49' fill='%23FFFFFF' fill-opacity='0.5'/%3E%3Ccircle cx='309.9' cy='20.2' r='0.71' fill='%23FFFFFF' fill-opacity='0.47'/%3E%3Ccircle cx='15.9' cy='113.8' r='0.75' fill='%23FFFFFF' fill-opacity='0.68'/%3E%3Ccircle cx='264.0' cy='213.6' r='0.76' fill='%23FFFFFF' fill-opacity='0.63'/%3E%3Ccircle cx='292.5' cy='161.3' r='0.7' fill='%23FFFFFF' fill-opacity='0.51'/%3E%3Ccircle cx='68.1' cy='40.0' r='0.79' fill='%23FFFFFF' fill-opacity='0.37'/%3E%3Ccircle cx='273.5' cy='94.3' r='0.62' fill='%23FFFFFF' fill-opacity='0.6'/%3E%3Ccircle cx='3.9' cy='162.7' r='0.6' fill='%23FFFFFF' fill-opacity='0.37'/%3E%3Ccircle cx='272.3' cy='3.3' r='0.76' fill='%23FFF4DC' fill-opacity='0.38'/%3E%3Ccircle cx='283.6' cy='155.1' r='0.62' fill='%23FFFFFF' fill-opacity='0.69'/%3E%3C/svg%3E") 0 0/331px 331px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='587' height='587'%3E%3Ccircle cx='490.7' cy='132.6' r='1.0' fill='%23DCE8FF' fill-opacity='0.94'/%3E%3Ccircle cx='553.4' cy='283.9' r='1.1' fill='%23FFFFFF' fill-opacity='0.9'/%3E%3Ccircle cx='521.9' cy='164.3' r='1.11' fill='%23FFF4DC' fill-opacity='0.91'/%3E%3Ccircle cx='369.3' cy='303.9' r='1.13' fill='%23FFFFFF' fill-opacity='0.91'/%3E%3Ccircle cx='397.2' cy='338.0' r='1.03' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3Ccircle cx='196.6' cy='482.8' r='1.06' fill='%23DCE8FF' fill-opacity='0.72'/%3E%3Ccircle cx='348.4' cy='328.9' r='0.95' fill='%23FFF4DC' fill-opacity='0.9'/%3E%3Ccircle cx='401.9' cy='396.7' r='0.98' fill='%23FFF4DC' fill-opacity='0.88'/%3E%3Ccircle cx='314.4' cy='107.0' r='1.01' fill='%23FFFFFF' fill-opacity='0.94'/%3E%3Ccircle cx='175.2' cy='186.5' r='1.03' fill='%23FFFFFF' fill-opacity='0.72'/%3E%3Ccircle cx='162.4' cy='167.3' r='0.88' fill='%23DCE8FF' fill-opacity='0.7'/%3E%3Ccircle cx='373.2' cy='146.5' r='0.89' fill='%23FFFFFF' fill-opacity='0.85'/%3E%3Ccircle cx='339.3' cy='527.6' r='0.87' fill='%23DCE8FF' fill-opacity='0.91'/%3E%3Ccircle cx='410.6' cy='387.4' r='1.14' fill='%23FFF4DC' fill-opacity='0.65'/%3E%3C/svg%3E") 0 0/587px 587px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1013' height='1013'%3E%3Ccircle cx='936.1' cy='635.6' r='1.5' fill='%23DCE8FF' fill-opacity='0.85'/%3E%3Ccircle cx='960.6' cy='432.8' r='1.27' fill='%23FFFFFF' fill-opacity='0.86'/%3E%3Ccircle cx='630.0' cy='521.4' r='1.56' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3Ccircle cx='414.2' cy='803.5' r='1.3' fill='%23DCE8FF' fill-opacity='0.88'/%3E%3Ccircle cx='284.3' cy='52.5' r='1.35' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3Ccircle cx='65.7' cy='405.8' r='1.53' fill='%23E6FFD0' fill-opacity='0.95'/%3E%3C/svg%3E") 0 0/1013px 1013px,
+    #000 !important}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.75) 100%)}
 .marca-agua{opacity:.18;filter:grayscale(.3) sepia(.25) hue-rotate(40deg) brightness(.8)}
@@ -34,89 +40,89 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 /* ---------- Marco de metal (tarjetas y paneles) ---------- */
 .card,.fd-card,.meal,.diet-head,.auth-card,.nav-plan,.ad-card,.plan,.coach-card,.rec-card,.install-card,.playlist,.cal-result,.join-banner,.trial-banner,.coach-help,.percha-card,.cr-act{
   border:14px solid transparent !important;
-  border-image:url('forja-marco.png') 20 / 14px stretch !important;
-  background-color:rgba(12,15,13,.88) !important;background-clip:padding-box !important;
+  border-image:url('forja-marco-bn.png') 20 / 14px stretch !important;
+  background-color:rgba(14,14,14,.88) !important;background-clip:padding-box !important;
   box-shadow:0 12px 28px rgba(0,0,0,.65) !important;
   border-radius:0 !important;
 }
-.rec-card,.install-card{background:linear-gradient(180deg,rgba(20,24,20,.92),rgba(10,13,11,.92)) !important}
+.rec-card,.install-card{background:linear-gradient(180deg,rgba(23,23,23,.92),rgba(12,12,12,.92)) !important}
 /* Hero sin caja: el anillo flota sobre el fondo */
 .hero{background:transparent !important;border:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 
 /* ---------- Barra lateral ---------- */
-.sidebar{background:linear-gradient(180deg,rgba(20,24,21,.94),rgba(12,15,13,.96));border-right:3px solid #2A2D28;
+.sidebar{background:linear-gradient(180deg,rgba(23,23,23,.94),rgba(14,14,14,.96));border-right:3px solid #2C2C2C;
   box-shadow:inset -1px 0 0 rgba(255,255,255,.04),6px 0 24px rgba(0,0,0,.5)}
-.brand{border-bottom:2px solid #2E322C}
-.brand-mark{border:2px solid #6E6A5E;box-shadow:0 0 14px rgba(142,224,74,.35),inset 0 0 8px rgba(0,0,0,.7)}
-.brand-name span{background:linear-gradient(180deg,#D9F5A8,#8EE04A);-webkit-background-clip:text;background-clip:text}
-.brand-name{color:#DDE3D2;text-shadow:0 2px 0 #000}
-.nav-btn{color:#C3CCB6;font-size:15px}
-.nav-btn:hover{background:rgba(142,224,74,.07);color:#fff}
-.nav-btn.active{color:#fff;background:linear-gradient(180deg,#5C8A26,#3E6517) padding-box,linear-gradient(180deg,#A6E06A,#3F5E1C) border-box;
-  border:2px solid transparent;box-shadow:0 0 14px rgba(142,224,74,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.brand{border-bottom:2px solid #313131}
+.brand-mark{border:2px solid #6E6A5E;box-shadow:0 0 14px rgba(204,204,204,.35),inset 0 0 8px rgba(0,0,0,.7)}
+.brand-name span{background:linear-gradient(180deg,#EDEDED,#CCCCCC);-webkit-background-clip:text;background-clip:text}
+.brand-name{color:#E5E5E5;text-shadow:0 2px 0 #000}
+.nav-btn{color:#C8C8C8;font-size:15px}
+.nav-btn:hover{background:rgba(204,204,204,.07);color:#fff}
+.nav-btn.active{color:#fff;background:linear-gradient(180deg,#878787,#666666) padding-box,linear-gradient(180deg,#D2D2D2,#626262) border-box;
+  border:2px solid transparent;box-shadow:0 0 14px rgba(204,204,204,.25),inset 0 1px 0 rgba(255,255,255,.18)}
 .nav-btn.active::before{display:none}
 
 /* ---------- Barras móvil ---------- */
-.topbar{background:linear-gradient(180deg,rgba(22,26,22,.96),rgba(12,15,13,.94));border-bottom:3px solid #2A2D28}
+.topbar{background:linear-gradient(180deg,rgba(25,25,25,.96),rgba(14,14,14,.94));border-bottom:3px solid #2C2C2C}
 @media (max-width:820px){
-  .bottomnav{background:linear-gradient(180deg,rgba(22,26,22,.97),rgba(10,12,10,.98)) !important;border-top:3px solid #2A2D28 !important}
-  .bottomnav .nav-btn.active,.bottomnav button.active{background:none;border:none;box-shadow:none;color:var(--green);text-shadow:0 0 10px rgba(142,224,74,.6)}
+  .bottomnav{background:linear-gradient(180deg,rgba(25,25,25,.97),rgba(11,11,11,.98)) !important;border-top:3px solid #2C2C2C !important}
+  .bottomnav .nav-btn.active,.bottomnav button.active{background:none;border:none;box-shadow:none;color:var(--green);text-shadow:0 0 10px rgba(204,204,204,.6)}
 }
 
 /* ---------- Botones ---------- */
 .btn-molten,.nav-plan button,.fd-add,.rc-btn,.ins-btn,.tb-go,.btn-percha,.join-banner button,.hoy-pick button{
-  background:radial-gradient(120% 140% at 50% 50%,#2C4A18,#14200D) padding-box !important;
+  background:radial-gradient(120% 140% at 50% 50%,#4F4F4F,#272727) padding-box !important;
   border:9px solid transparent !important;border-image:url('forja-boton.png') 12 / 9px stretch !important;
-  text-shadow:0 0 8px rgba(142,224,74,.45);
-  box-shadow:0 0 14px rgba(142,224,74,.18),0 3px 10px rgba(0,0,0,.6) !important;
+  text-shadow:0 0 8px rgba(204,204,204,.45);
+  box-shadow:0 0 14px rgba(204,204,204,.18),0 3px 10px rgba(0,0,0,.6) !important;
   border-radius:0 !important;padding:6px 14px !important;
 }
-.btn-molten:hover,.nav-plan button:hover,.fd-add:hover,.rc-btn:hover,.ins-btn:hover,.tb-go:hover,.btn-percha:hover{color:#E2FFC0 !important;
-  box-shadow:inset 0 0 0 1px rgba(142,224,74,.6),inset 0 0 18px rgba(142,224,74,.22),0 0 16px rgba(142,224,74,.35) !important;filter:none;transform:none}
+.btn-molten:hover,.nav-plan button:hover,.fd-add:hover,.rc-btn:hover,.ins-btn:hover,.tb-go:hover,.btn-percha:hover{color:#F6F6F6 !important;
+  box-shadow:inset 0 0 0 1px rgba(204,204,204,.6),inset 0 0 18px rgba(204,204,204,.22),0 0 16px rgba(204,204,204,.35) !important;filter:none;transform:none}
 .btn-molten:active,.fd-add:active{transform:translateY(1px)}
-.btn-ghost{background:linear-gradient(180deg,#22271F,#151913) padding-box,linear-gradient(145deg,#5A5A50,#2A2C27) border-box;border:2px solid transparent;color:#DDE3D2}
-.btn-ghost:hover{color:#fff;border-color:transparent;box-shadow:0 0 10px rgba(142,224,74,.2)}
-.pill{background:rgba(20,26,18,.9);border-color:#4A5240;color:#C9D3BC}
-.eyebrow{color:#9BE45A}
+.btn-ghost{background:linear-gradient(180deg,#252525,#181818) padding-box,linear-gradient(145deg,#5A5A50,#2B2B2B) border-box;border:2px solid transparent;color:#E5E5E5}
+.btn-ghost:hover{color:#fff;border-color:transparent;box-shadow:0 0 10px rgba(204,204,204,.2)}
+.pill{background:rgba(24,24,24,.9);border-color:#4F4F4F;color:#D6D6D6}
+.eyebrow{color:#D2D2D2}
 
 /* ---------- Encabezados ---------- */
-h1,h2,h3{color:#E8EDDF;text-shadow:0 2px 0 rgba(0,0,0,.8)}
-.hero h1 em,.section-head h2 em{background:linear-gradient(180deg,#D9F5A8,#7CC93A);-webkit-background-clip:text;background-clip:text}
+h1,h2,h3{color:#EEEEEE;text-shadow:0 2px 0 rgba(0,0,0,.8)}
+.hero h1 em,.section-head h2 em{background:linear-gradient(180deg,#EDEDED,#B9B9B9);-webkit-background-clip:text;background-clip:text}
 
 /* ---------- Anillo de progreso ---------- */
 .ring{position:relative;
-  background:conic-gradient(#8EE04A calc(var(--pct)*1%),#1C2219 0) !important;
-  box-shadow:0 0 50px 22px rgba(110,210,50,.38),0 0 110px 40px rgba(110,210,50,.18) !important;
+  background:conic-gradient(#CCCCCC calc(var(--pct)*1%),#202020 0) !important;
+  box-shadow:0 0 50px 22px rgba(187,187,187,.38),0 0 110px 40px rgba(187,187,187,.18) !important;
 }
 .ring::after{content:"";position:absolute;left:50%;top:50%;width:412px;height:412px;transform:translate(-50%,-50%);
-  background:url('forja-aro.png') center/contain no-repeat;pointer-events:none;z-index:2}
+  background:url('forja-aro-bn.png') center/contain no-repeat;pointer-events:none;z-index:2}
 @media (max-width:420px){.ring::after{width:380px;height:380px}}
-.ring::before{background:radial-gradient(circle at 50% 40%,#1C2318,#0B0E0A) !important;border:3px solid #55534A !important;
+.ring::before{background:radial-gradient(circle at 50% 40%,#212121,#0D0D0D) !important;border:3px solid #55534A !important;
   box-shadow:inset 0 0 24px rgba(0,0,0,.9)}
-.ring-inner .big{color:#D9F0C6;text-shadow:0 0 14px rgba(142,224,74,.5),0 2px 0 #000}
-.ring-inner .lbl{color:#A9C98E !important}
+.ring-inner .big{color:#EBEBEB;text-shadow:0 0 14px rgba(204,204,204,.5),0 2px 0 #000}
+.ring-inner .lbl{color:#C7C7C7 !important}
 
 /* ---------- Campos ---------- */
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
-  background:#0E120D;border-color:#3B4138;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:2px solid #8EE04A;outline-offset:1px}
+  background:#111111;border-color:#3F3F3F;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid #CCCCCC;outline-offset:1px}
 
 /* ---------- Barras y estados ---------- */
-.fd-bar i{background:linear-gradient(90deg,#4E8A22,#8EE04A) !important;box-shadow:0 0 10px rgba(142,224,74,.5)}
-.meal-comi{border-color:#8EE04A;color:#B9F27A;background:rgba(142,224,74,.08)}
-.meal-comi.ok{background:#6FA62E;color:#0B1406}
-::selection{background:rgba(142,224,74,.35)}
-a:hover{color:#B9F27A}
+.fd-bar i{background:linear-gradient(90deg,#848484,#CCCCCC) !important;box-shadow:0 0 10px rgba(204,204,204,.5)}
+.meal-comi{border-color:#CCCCCC;color:#E2E2E2;background:rgba(204,204,204,.08)}
+.meal-comi.ok{background:#9E9E9E;color:#1A1A1A}
+::selection{background:rgba(204,204,204,.35)}
+a:hover{color:#E2E2E2}
 
 /* Íconos de avisos en verde brillante */
 .rc-ic,.ins-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:0 !important}
-.rc-ic svg,.ins-ic svg{width:30px;height:30px;color:#8EE04A;filter:drop-shadow(0 0 8px rgba(142,224,74,.7))}
-.ins-ic{background:url('forja-icono-caja.png') center/100% 100%;border-radius:4px}
+.rc-ic svg,.ins-ic svg{width:30px;height:30px;color:#CCCCCC;filter:drop-shadow(0 0 8px rgba(204,204,204,.7))}
+.ins-ic{background:url('forja-icono-caja-bn.png') center/100% 100%;border-radius:4px}
 .ins-ic svg{opacity:0}
 .ins-ic svg{width:22px;height:22px}
-.rc-t,.ins-t{color:#F0F3EA}
+.rc-t,.ins-t{color:#F4F4F4}
 .ins-t{font-family:'Anton';font-weight:400;font-size:22px;letter-spacing:.3px}
-.rc-d,.ins-d{color:#C9D0BF !important}
+.rc-d,.ins-d{color:#CDCDCD !important}
 .rc-btn,.ins-btn{padding:8px 18px !important;font-weight:800 !important;font-size:15px !important}
 .marca-agua{opacity:.16 !important;filter:sepia(.4) hue-rotate(45deg) saturate(1.4) brightness(.75) !important}
 

@@ -199,15 +199,15 @@
       // Fondo oscuro FORJA
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, "#050A10");
-      bg.addColorStop(0.55, "#0E1C14");
+      bg.addColorStop(0.55, "#232323");
       bg.addColorStop(1, "#050A10");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
       // Resplandor verde FORJA
       const glow = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 560);
-      glow.addColorStop(0, "rgba(142,224,74,0.28)");
-      glow.addColorStop(1, "rgba(142,224,74,0)");
+      glow.addColorStop(0, "rgba(204,204,204,0.28)");
+      glow.addColorStop(1, "rgba(204,204,204,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
@@ -225,45 +225,45 @@
       const F_TIT = '900 72px Anton, Impact, "Arial Black", sans-serif';
       const F_BODY = '700 40px Inter, system-ui, sans-serif';
 
-      ctx.fillStyle = "#8EE04A";
+      ctx.fillStyle = "#CCCCCC";
       ctx.font = '900 58px Anton, Impact, sans-serif';
       ctx.fillText("F O R J A", W / 2, 290);
 
       const nom = getPrimerNombre();
-      ctx.fillStyle = "#E6EBDD";
+      ctx.fillStyle = "#ECECEC";
       ctx.font = F_TIT;
       ctx.fillText(nom ? nom.toUpperCase() + " TE INVITA" : "ENTRENA CONMIGO", W / 2, 420);
 
-      ctx.fillStyle = "#C4F07A";
+      ctx.fillStyle = "#E3E3E3";
       ctx.font = '900 84px Anton, Impact, sans-serif';
       ctx.fillText("A FORJAR TU MEJOR VERSIÓN", W / 2, 515);
 
       // Insignia de 21 días gratis
-      ctx.fillStyle = "rgba(142,224,74,0.16)";
-      ctx.strokeStyle = "#8EE04A";
+      ctx.fillStyle = "rgba(204,204,204,0.16)";
+      ctx.strokeStyle = "#CCCCCC";
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.roundRect(170, 670, W - 340, 120, 60);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#E6EBDD";
+      ctx.fillStyle = "#ECECEC";
       ctx.font = '800 44px Inter, system-ui, sans-serif';
       ctx.fillText("🔥 21 DÍAS GRATIS CON MI ENLACE", W / 2, 706);
 
-      ctx.fillStyle = "#AEB8A2";
+      ctx.fillStyle = "#B4B4B4";
       ctx.font = F_BODY;
       ctx.fillText("Gimnasio · En casa · Calistenia · Box", W / 2, 860);
       ctx.fillText("Rutinas guiadas · Récords · Progreso", W / 2, 925);
 
       const racha = getRachaActual();
       if (racha > 0) {
-        ctx.fillStyle = "#8EE04A";
+        ctx.fillStyle = "#CCCCCC";
         ctx.font = '800 42px Inter, system-ui, sans-serif';
         ctx.fillText("Mi racha actual: " + racha + (racha === 1 ? " día activo" : " días activos"), W / 2, 1040);
       }
 
-      ctx.fillStyle = "#E6EBDD";
+      ctx.fillStyle = "#ECECEC";
       ctx.font = '700 32px Inter, system-ui, sans-serif';
       ctx.fillText("christianrojasgerenter9-byte.github.io/forja", W / 2, 1210);
 
@@ -522,7 +522,7 @@
     const st = document.createElement("style");
     st.id = "fjInvLogrosCSS";
     st.textContent =
-      ".fj-inv-card{background:radial-gradient(520px 240px at 100% 0%,rgba(142,224,74,.18),transparent 62%),var(--surface);border:1px solid rgba(142,224,74,.45);border-radius:var(--radius);padding:20px;margin:16px 0 20px;display:flex;flex-direction:column;gap:14px}" +
+      ".fj-inv-card{background:radial-gradient(520px 240px at 100% 0%,rgba(204,204,204,.18),transparent 62%),var(--surface);border:1px solid rgba(204,204,204,.45);border-radius:var(--radius);padding:20px;margin:16px 0 20px;display:flex;flex-direction:column;gap:14px}" +
       ".fj-inv-head{display:flex;align-items:flex-start;gap:13px}" +
       ".fj-inv-ico{width:46px;height:46px;border-radius:14px;background:var(--molten);display:grid;place-items:center;font-size:23px;flex-shrink:0;box-shadow:var(--glow)}" +
       ".fj-inv-tit{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.5px;margin:3px 0 4px}" +
@@ -537,20 +537,20 @@
       ".fj-inv-chip{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}" +
       ".fj-inv-chip:hover{color:var(--text);border-color:var(--muted-2)}" +
       ".fj-inv-chip.on{background:var(--molten);color:#fff;border-color:transparent;box-shadow:var(--glow)}" +
-      ".fj-inv-preview{background:var(--field-bg,#0F130F);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted-2);line-height:1.45;word-break:break-word}" +
+      ".fj-inv-preview{background:var(--field-bg,#121212);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted-2);line-height:1.45;word-break:break-word}" +
       ".fj-inv-linkbox{display:flex;gap:8px;align-items:stretch}" +
-      ".fj-inv-linkbox input{flex:1;min-width:0;background:var(--field-bg,#0F130F);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font-size:12.5px}" +
+      ".fj-inv-linkbox input{flex:1;min-width:0;background:var(--field-bg,#121212);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font-size:12.5px}" +
       ".fj-inv-linkbox button{padding:0 16px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}" +
       ".fj-inv-linkbox button:hover{border-color:var(--orange);color:var(--orange)}" +
       ".fj-inv-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}" +
       ".fj-inv-bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:8px}" +
       ".fj-inv-badge{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);opacity:.72}" +
-      ".fj-inv-badge.ok{opacity:1;border-color:rgba(142,224,74,.55);background:var(--molten-soft)}" +
+      ".fj-inv-badge.ok{opacity:1;border-color:rgba(204,204,204,.55);background:var(--molten-soft)}" +
       ".fj-inv-badge .bi{font-size:21px;line-height:1;flex-shrink:0}" +
       ".fj-inv-badge b{display:block;font-size:13px;line-height:1.25}" +
       ".fj-inv-badge span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}" +
       ".fj-inv-badge .bs{margin-left:auto;font-size:14px;font-weight:800;color:var(--green)}" +
-      ".fj-inv-toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:9999;background:var(--surface-solid,#121612);border:1px solid var(--orange);color:var(--text);padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}" +
+      ".fj-inv-toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:9999;background:var(--surface-solid,#151515);border:1px solid var(--orange);color:var(--text);padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}" +
       ".fj-inv-toast.show{opacity:1;transform:translate(-50%,0)}" +
       "@media(max-width:520px){.fj-inv-stats{grid-template-columns:1fr}.fj-inv-actions{grid-template-columns:1fr}}";
     document.head.appendChild(st);

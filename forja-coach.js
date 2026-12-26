@@ -56,7 +56,7 @@ css.textContent=`
 .cz-in.w{flex:1 1 220px}.cz-in.n{width:70px;text-align:center}
 .cz-lbl{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .cz-vid{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.cz-vid.ok{color:var(--green,#3fbf7f)}
+.cz-vid.ok{color:var(--green,#ABABAB)}
 .cz-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.cz-bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .2s}
 .cz-empty{font-size:13px;color:var(--muted);padding:6px 2px}
 .cz-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-18px;background:var(--surface-solid);padding:10px 0 4px}
