@@ -36,19 +36,19 @@
       --bg: #050A10;
       --surface: rgba(10, 21, 30, .36);
       --surface-2: rgba(16, 34, 50, .36);
-      --surface-solid: #151515;
-      --field-bg: #121212;
-      --line: #3F3F3F;
-      --text: #ECECEC;
-      --muted: #B4B4B4;
-      --muted-2: #C8C8C8;
-      --orange: #CCCCCC;
-      --magenta: #848484;
-      --amber: #E3E3E3;
-      --green: #B2B2B2;
-      --molten: linear-gradient(120deg, #6D6D6D 0%, #9E9E9E 100%);
-      --molten-soft: linear-gradient(120deg, rgba(204, 204, 204, .16), rgba(132, 132, 132, .16));
-      --glow: 0 0 30px rgba(204, 204, 204, .34);
+      --surface-solid: #121612;
+      --field-bg: #0F130F;
+      --line: #3B4138;
+      --text: #E6EBDD;
+      --muted: #AEB8A2;
+      --muted-2: #C3CCB6;
+      --orange: #8EE04A;
+      --magenta: #4E8A22;
+      --amber: #C4F07A;
+      --green: #2FD07A;
+      --molten: linear-gradient(120deg, #3F6E17 0%, #6FA62E 100%);
+      --molten-soft: linear-gradient(120deg, rgba(142, 224, 74, .16), rgba(78, 138, 34, .16));
+      --glow: 0 0 30px rgba(142, 224, 74, .34);
       --radius: 18px;
       --radius-sm: 12px;
       --nav-w: 248px;
@@ -82,10 +82,10 @@
       z-index: 0;
       pointer-events: none;
       background:
-        linear-gradient(rgba(204, 204, 204, .055) 1px, transparent 1px) 0 0/100% 46px,
-        linear-gradient(90deg, rgba(204, 204, 204, .055) 1px, transparent 1px) 0 0/46px 100%,
-        radial-gradient(700px 460px at 82% -6%, rgba(132, 132, 132, .22), transparent 62%),
-        radial-gradient(760px 520px at 4% 10%, rgba(204, 204, 204, .16), transparent 58%);
+        linear-gradient(rgba(142, 224, 74, .055) 1px, transparent 1px) 0 0/100% 46px,
+        linear-gradient(90deg, rgba(142, 224, 74, .055) 1px, transparent 1px) 0 0/46px 100%,
+        radial-gradient(700px 460px at 82% -6%, rgba(78, 138, 34, .22), transparent 62%),
+        radial-gradient(760px 520px at 4% 10%, rgba(142, 224, 74, .16), transparent 58%);
     }
 
     a {
@@ -157,12 +157,12 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 40%, rgba(204, 204, 204, .16), rgba(0, 0, 0, .35));
-      border: 1px solid rgba(204, 204, 204, .38);
+      background: radial-gradient(circle at 50% 40%, rgba(142, 224, 74, .16), rgba(0, 0, 0, .35));
+      border: 1px solid rgba(142, 224, 74, .38);
       display: grid;
       place-items: center;
       padding: 1px;
-      box-shadow: 0 0 16px rgba(204, 204, 204, .16);
+      box-shadow: 0 0 16px rgba(142, 224, 74, .16);
       overflow: hidden
     }
 
@@ -356,7 +356,7 @@
       padding: 22px;
       -webkit-backdrop-filter: blur(3px);
       backdrop-filter: blur(3px);
-      box-shadow: inset 0 0 0 1px rgba(204, 204, 204, .07), 0 0 22px rgba(0, 0, 0, .5)
+      box-shadow: inset 0 0 0 1px rgba(142, 224, 74, .07), 0 0 22px rgba(0, 0, 0, .5)
     }
 
     .pill {
@@ -448,9 +448,9 @@
       overflow: hidden;
       padding: clamp(26px, 5vw, 48px);
       background:
-        radial-gradient(700px 300px at 90% 0%, rgba(132, 132, 132, .28), transparent 62%),
-        radial-gradient(600px 340px at 0% 100%, rgba(204, 204, 204, .24), transparent 60%),
-        rgba(19, 19, 19, .38);
+        radial-gradient(700px 300px at 90% 0%, rgba(78, 138, 34, .28), transparent 62%),
+        radial-gradient(600px 340px at 0% 100%, rgba(142, 224, 74, .24), transparent 60%),
+        rgba(16, 20, 17, .38);
       border: 1px solid var(--line);
       -webkit-backdrop-filter: blur(3px);
       backdrop-filter: blur(3px);
@@ -739,9 +739,9 @@
     }
 
     .btn-descanso.on {
-      border-color: #838383;
-      color: #D8D8D8;
-      background: rgba(131, 131, 131, .14)
+      border-color: #7A8A5E;
+      color: #C9D8A8;
+      background: rgba(122, 138, 94, .14)
     }
 
     /* ---- Calentamiento guiado (3 min) ---- */
@@ -950,8 +950,8 @@
 
     .fjcal-day.descansomarcado {
       border-style: dashed;
-      border-color: #838383;
-      color: #D8D8D8;
+      border-color: #7A8A5E;
+      color: #C9D8A8;
       opacity: .9
     }
 
@@ -1677,9 +1677,9 @@
       margin-top: 10px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #DDDDDD;
-      background: rgba(178, 178, 178, .09);
-      border: 1px solid rgba(178, 178, 178, .32);
+      color: #8FF0BC;
+      background: rgba(47, 208, 122, .09);
+      border: 1px solid rgba(47, 208, 122, .32);
       border-radius: 12px;
       padding: 12px 13px;
       animation: dropIn .24s ease-out
@@ -1691,7 +1691,7 @@
     }
 
     .drop-done b {
-      color: #F1F1F1;
+      color: #BFFFDA;
       font-weight: 800
     }
 
@@ -1892,12 +1892,12 @@
     .bm-on.s0,
     .bm-on.s1 {
       opacity: 1;
-      filter: grayscale(1) brightness(1.1) sepia(1) hue-rotate(55deg) saturate(5) drop-shadow(0 0 7px rgba(204, 204, 204, .85)) drop-shadow(0 0 20px rgba(204, 204, 204, .5))
+      filter: grayscale(1) brightness(1.1) sepia(1) hue-rotate(55deg) saturate(5) drop-shadow(0 0 7px rgba(142, 224, 74, .85)) drop-shadow(0 0 20px rgba(142, 224, 74, .5))
     }
 
     .bm-on.s2 {
       opacity: .7;
-      filter: brightness(1) saturate(1.05) drop-shadow(0 0 5px rgba(204, 204, 204, .4))
+      filter: brightness(1) saturate(1.05) drop-shadow(0 0 5px rgba(142, 224, 74, .4))
     }
 
     .bm-zona.s4 {
@@ -1945,7 +1945,7 @@
       top: 0;
       opacity: 0;
       transition: opacity .5s ease;
-      filter: grayscale(1) brightness(1.1) sepia(1) hue-rotate(55deg) saturate(5) drop-shadow(0 0 8px rgba(204, 204, 204, .8))
+      filter: grayscale(1) brightness(1.1) sepia(1) hue-rotate(55deg) saturate(5) drop-shadow(0 0 8px rgba(142, 224, 74, .8))
     }
 
     .bm-mini-list {
@@ -2023,7 +2023,7 @@
       font-size: 10px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #C7C7C7
+      color: #A9C98E
     }
 
     /* ---- Mapa corporal — blueprint de armadura ---- */
@@ -2568,11 +2568,11 @@
       width: 230px;
       height: 230px;
       border-radius: 50%;
-      background: conic-gradient(#CCCCCC calc(var(--pct)*1%), #202020 0);
+      background: conic-gradient(#8EE04A calc(var(--pct)*1%), #1C2219 0);
       display: grid;
       place-items: center;
       transition: background 1s ease;
-      box-shadow: 0 0 26px rgba(204, 204, 204, .34), 0 0 62px rgba(204, 204, 204, .16), inset 0 0 18px rgba(204, 204, 204, .12)
+      box-shadow: 0 0 26px rgba(142, 224, 74, .34), 0 0 62px rgba(142, 224, 74, .16), inset 0 0 18px rgba(142, 224, 74, .12)
     }
 
     .ring::before {
@@ -2581,7 +2581,7 @@
       width: 176px;
       height: 176px;
       border-radius: 50%;
-      background: #0D0D0D;
+      background: #0B0E0A;
       border: 1px solid var(--line)
     }
 
@@ -2599,7 +2599,7 @@
     .ring-inner .lbl {
       font-size: 11px;
       letter-spacing: 2px;
-      color: #C7C7C7;
+      color: #A9C98E;
       text-transform: uppercase;
       margin-top: 4px;
       max-width: 138px;
@@ -2658,7 +2658,7 @@
 
     .playlist {
       background:
-        radial-gradient(400px 200px at 100% 0%, rgba(132, 132, 132, .3), transparent 60%),
+        radial-gradient(400px 200px at 100% 0%, rgba(78, 138, 34, .3), transparent 60%),
         linear-gradient(180deg, #0C1B28, #07111B);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -2685,8 +2685,8 @@
       gap: 16px;
       min-height: 0;
       padding: 14px 18px;
-      border-color: rgba(177, 177, 177, .5);
-      background: linear-gradient(90deg, rgba(177, 177, 177, .14), rgba(177, 177, 177, .03) 45%, transparent), linear-gradient(180deg, #0C1B28, #07111B)
+      border-color: rgba(37, 211, 102, .5);
+      background: linear-gradient(90deg, rgba(37, 211, 102, .14), rgba(37, 211, 102, .03) 45%, transparent), linear-gradient(180deg, #0C1B28, #07111B)
     }
 
     .ad-badge {
@@ -2734,27 +2734,27 @@
       color: #fff;
       font-weight: 800;
       text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
-      box-shadow: 0 0 30px rgba(177, 177, 177, .25)
+      box-shadow: 0 0 30px rgba(37, 211, 102, .25)
     }
 
     /* --- Cobranding Percha --- */
     .percha-card {
-      border-color: rgba(226, 226, 226, .5);
-      background: linear-gradient(90deg, rgba(132, 132, 132, .16), rgba(132, 132, 132, .03) 45%, transparent), linear-gradient(180deg, #0C1B28, #07111B)
+      border-color: rgba(185, 242, 122, .5);
+      background: linear-gradient(90deg, rgba(78, 138, 34, .16), rgba(78, 138, 34, .03) 45%, transparent), linear-gradient(180deg, #0C1B28, #07111B)
     }
 
     .percha-card h2 {
-      color: #E2E2E2
+      color: #B9F27A
     }
 
     .percha-card .ad-copy b {
-      color: #E2E2E2
+      color: #B9F27A
     }
 
     .percha-card .ad-badge {
       background: transparent;
       overflow: hidden;
-      box-shadow: 0 0 30px rgba(132, 132, 132, .35)
+      box-shadow: 0 0 30px rgba(78, 138, 34, .35)
     }
 
     .percha-card .ad-badge img {
@@ -2766,10 +2766,10 @@
     }
 
     .btn-percha {
-      background: linear-gradient(120deg, #848484, #E2E2E2);
+      background: linear-gradient(120deg, #4E8A22, #B9F27A);
       color: #EAF6FB;
       font-weight: 800;
-      box-shadow: 0 0 30px rgba(132, 132, 132, .3)
+      box-shadow: 0 0 30px rgba(78, 138, 34, .3)
     }
 
     .ad-card .btn-percha {
@@ -2948,7 +2948,7 @@
       letter-spacing: .09em;
       color: var(--orange);
       background: var(--molten-soft);
-      border: 1px solid rgba(204, 204, 204, .35);
+      border: 1px solid rgba(142, 224, 74, .35);
       padding: 4px 9px;
       border-radius: 99px
     }
@@ -3016,11 +3016,11 @@
     .ex-av .ex-av-on {
       opacity: 0;
       transition: opacity .5s ease;
-      filter: grayscale(1) brightness(1.2) sepia(1) hue-rotate(55deg) saturate(6) drop-shadow(0 0 4px rgba(204, 204, 204, 1)) drop-shadow(0 0 10px rgba(204, 204, 204, .6))
+      filter: grayscale(1) brightness(1.2) sepia(1) hue-rotate(55deg) saturate(6) drop-shadow(0 0 4px rgba(142, 224, 74, 1)) drop-shadow(0 0 10px rgba(142, 224, 74, .6))
     }
 
     .ex-av.on {
-      border-color: rgba(204, 204, 204, .55)
+      border-color: rgba(142, 224, 74, .55)
     }
 
     .ex-av.on .ex-av-on {
@@ -3380,7 +3380,7 @@
 
     .ex-done.is-done {
       background: var(--green);
-      color: #161616;
+      color: #04120a;
       border-color: transparent
     }
 
@@ -3452,7 +3452,7 @@
     .field select:focus {
       outline: none;
       border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(204, 204, 204, .15)
+      box-shadow: 0 0 0 3px rgba(142, 224, 74, .15)
     }
 
     .two {
@@ -3747,7 +3747,7 @@
     }
 
     .cal-result {
-      background: radial-gradient(500px 260px at 100% 0%, rgba(132, 132, 132, .2), transparent 60%), var(--surface);
+      background: radial-gradient(500px 260px at 100% 0%, rgba(78, 138, 34, .2), transparent 60%), var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 26px;
@@ -4204,7 +4204,7 @@
       gap: 6px;
       margin-top: 9px;
       background: #25D366;
-      color: #2B2B2B;
+      color: #052913;
       font-weight: 800;
       font-size: 12px;
       padding: 8px 12px;
@@ -4277,7 +4277,7 @@
       padding: 18px 22px;
       margin-bottom: 18px;
       border-radius: var(--radius);
-      background: radial-gradient(500px 200px at 100% 0%, rgba(132, 132, 132, .22), transparent 60%), var(--surface);
+      background: radial-gradient(500px 200px at 100% 0%, rgba(78, 138, 34, .22), transparent 60%), var(--surface);
       border: 1px solid var(--orange)
     }
 
@@ -4348,7 +4348,7 @@
     }
 
     .plan.pro {
-      background: radial-gradient(500px 300px at 100% 0%, rgba(132, 132, 132, .22), transparent 60%), #141418;
+      background: radial-gradient(500px 300px at 100% 0%, rgba(78, 138, 34, .22), transparent 60%), #141418;
       border-color: var(--orange);
       position: relative
     }
@@ -4564,7 +4564,7 @@
       place-items: center;
       padding: 20px;
       overflow: auto;
-      background: radial-gradient(700px 400px at 80% 0%, rgba(132, 132, 132, .22), transparent 60%), radial-gradient(600px 420px at 8% 100%, rgba(204, 204, 204, .18), transparent 60%), var(--bg)
+      background: radial-gradient(700px 400px at 80% 0%, rgba(78, 138, 34, .22), transparent 60%), radial-gradient(600px 420px at 8% 100%, rgba(142, 224, 74, .18), transparent 60%), var(--bg)
     }
 
     .auth-card {
@@ -4798,7 +4798,7 @@
     /* ---------- Modal PRO (paquete de pago) ---------- */
     .pro-modal {
       width: min(430px, 100%);
-      background: radial-gradient(500px 320px at 100% 0%, rgba(132, 132, 132, .3), transparent 62%), #141418;
+      background: radial-gradient(500px 320px at 100% 0%, rgba(78, 138, 34, .3), transparent 62%), #141418;
       border: 1px solid var(--orange);
       border-radius: 24px;
       padding: clamp(26px, 5vw, 36px);
@@ -5062,7 +5062,7 @@
       justify-content: space-between;
       gap: 12px;
       background: var(--molten-soft);
-      border: 1px solid rgba(204, 204, 204, .35);
+      border: 1px solid rgba(142, 224, 74, .35);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       margin-bottom: 16px
@@ -5292,7 +5292,7 @@
 
     .enc-chip.on {
       border-color: var(--orange);
-      background: rgba(132, 132, 132, .22);
+      background: rgba(78, 138, 34, .22);
       color: #fff
     }
 
@@ -5369,7 +5369,7 @@
       padding: 14px 16px;
       border-radius: var(--radius-sm);
       background: var(--molten-soft);
-      border: 1px solid rgba(204, 204, 204, .35);
+      border: 1px solid rgba(142, 224, 74, .35);
       margin-bottom: 14px
     }
 
@@ -5687,7 +5687,7 @@
       position: relative;
       border-radius: var(--radius);
       background: var(--molten-soft);
-      border: 1px solid rgba(204, 204, 204, .35)
+      border: 1px solid rgba(142, 224, 74, .35)
     }
 
     .install-card .ins-ic {
@@ -6139,8 +6139,8 @@
       height: min(64vw, 240px);
       border-radius: 50%;
       border: 4px solid #55534A;
-      background: radial-gradient(circle at 50% 38%, #212121 0%, #151515 62%, #0D0D0D 100%);
-      color: #EBEBEB;
+      background: radial-gradient(circle at 50% 38%, #1C2318 0%, #111610 62%, #0B0E0A 100%);
+      color: #D9F0C6;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -6151,15 +6151,15 @@
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
       box-shadow:
-        0 0 28px rgba(204, 204, 204, .18),
+        0 0 28px rgba(142, 224, 74, .18),
         0 16px 36px rgba(0, 0, 0, .65),
         inset 0 0 24px rgba(0, 0, 0, .9);
       transition: transform .14s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease
     }
 
     .boton-forja:hover {
-      border-color: #9E9E9E;
-      box-shadow: 0 0 38px rgba(204, 204, 204, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(0, 0, 0, .85)
+      border-color: #6FA62E;
+      box-shadow: 0 0 38px rgba(142, 224, 74, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(0, 0, 0, .85)
     }
 
     .boton-forja:active {
@@ -6167,19 +6167,19 @@
     }
 
     .boton-forja:focus-visible {
-      outline: 2px solid #E3E3E3;
+      outline: 2px solid #C4F07A;
       outline-offset: 6px
     }
 
     .boton-forja.activo,
     .boton-forja.listo {
-      border-color: #CCCCCC;
-      background: radial-gradient(circle at 50% 36%, #444444 0%, #282828 64%, #0D0D0D 100%);
+      border-color: #8EE04A;
+      background: radial-gradient(circle at 50% 36%, #263E16 0%, #15210E 64%, #0B0E0A 100%);
       box-shadow:
-        0 0 46px rgba(204, 204, 204, .5),
-        0 0 90px rgba(187, 187, 187, .22),
+        0 0 46px rgba(142, 224, 74, .5),
+        0 0 90px rgba(110, 210, 50, .22),
         0 16px 36px rgba(0, 0, 0, .65),
-        inset 0 0 24px rgba(204, 204, 204, .22)
+        inset 0 0 24px rgba(142, 224, 74, .22)
     }
 
     .boton-forja.urge {
@@ -6187,8 +6187,8 @@
     }
 
     @keyframes bfPulso {
-      0%, 100% { box-shadow: 0 0 46px rgba(204, 204, 204, .5), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(204, 204, 204, .22) }
-      50% { box-shadow: 0 0 70px rgba(227, 227, 227, .75), 0 0 120px rgba(204, 204, 204, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 30px rgba(204, 204, 204, .35) }
+      0%, 100% { box-shadow: 0 0 46px rgba(142, 224, 74, .5), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(142, 224, 74, .22) }
+      50% { box-shadow: 0 0 70px rgba(196, 240, 122, .75), 0 0 120px rgba(142, 224, 74, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 30px rgba(142, 224, 74, .35) }
     }
 
     /* anillo de progreso: se vacía conforme corre el descanso */
@@ -6204,12 +6204,12 @@
 
     .boton-forja .bf-aro circle {
       fill: none;
-      stroke: #CCCCCC;
+      stroke: #8EE04A;
       stroke-width: 1.7;
       stroke-linecap: round;
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
-      filter: drop-shadow(0 0 3px rgba(204, 204, 204, .8));
+      filter: drop-shadow(0 0 3px rgba(142, 224, 74, .8));
       transition: stroke-dashoffset .3s linear
     }
 
@@ -6218,12 +6218,12 @@
       font-weight: 600;
       letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--muted, #B4B4B4)
+      color: var(--muted, #AEB8A2)
     }
 
     .boton-forja.activo .estado,
     .boton-forja.listo .estado {
-      color: #CCCCCC
+      color: #8EE04A
     }
 
     .boton-forja .tiempo {
@@ -6232,35 +6232,35 @@
       font-size: clamp(2.2rem, 11vw, 3rem);
       font-weight: 700;
       line-height: 1;
-      color: #EBEBEB;
-      text-shadow: 0 0 14px rgba(204, 204, 204, .5), 0 2px 0 #000
+      color: #D9F0C6;
+      text-shadow: 0 0 14px rgba(142, 224, 74, .5), 0 2px 0 #000
     }
 
     .boton-forja.listo .tiempo {
       font-size: clamp(1.9rem, 9vw, 2.5rem);
-      color: #F6F6F6
+      color: #EAFBD9
     }
 
     .boton-forja .accion {
       margin-top: .25rem;
       padding: .35rem .9rem;
       border-radius: 999px;
-      background: linear-gradient(180deg, #9E9E9E 0%, #6D6D6D 100%);
-      border: 1px solid rgba(227, 227, 227, .55);
-      color: #FAFAFA;
+      background: linear-gradient(180deg, #6FA62E 0%, #3F6E17 100%);
+      border: 1px solid rgba(196, 240, 122, .55);
+      color: #F3FCEB;
       font-size: .78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .12em;
-      box-shadow: 0 0 14px rgba(204, 204, 204, .28)
+      box-shadow: 0 0 14px rgba(142, 224, 74, .28)
     }
 
     .boton-reiniciar {
       padding: .5rem 1.25rem;
       border-radius: 999px;
-      border: 1px solid var(--line, #3F3F3F);
-      background: var(--surface-solid, #151515);
-      color: var(--text, #ECECEC);
+      border: 1px solid var(--line, #3B4138);
+      background: var(--surface-solid, #121612);
+      color: var(--text, #E6EBDD);
       font-weight: 600;
       cursor: pointer;
       transition: border-color .15s
@@ -6708,7 +6708,7 @@
               d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
             <path fill="#FF3D00"
               d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-            <path fill="#A0A0A0"
+            <path fill="#4CAF50"
               d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
             <path fill="#1976D2"
               d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
@@ -6739,7 +6739,7 @@
               d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
             <path fill="#FF3D00"
               d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-            <path fill="#A0A0A0"
+            <path fill="#4CAF50"
               d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
             <path fill="#1976D2"
               d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
@@ -11996,7 +11996,7 @@
         const de = load('forja_ref_de', ''), gate = $('authGate');
         if (!de || !gate || $('refHola')) return;
         const p = document.createElement('div'); p.id = 'refHola';
-        p.style.cssText = 'margin:12px auto 14px;max-width:420px;padding:10px 14px;border-radius:12px;border:1px solid var(--orange);background:rgba(132,132,132,.15);font-size:14px;text-align:center';
+        p.style.cssText = 'margin:12px auto 14px;max-width:420px;padding:10px 14px;border-radius:12px;border:1px solid var(--orange);background:rgba(78,138,34,.15);font-size:14px;text-align:center';
         p.textContent = '🔥 Llegaste invitado por ' + de + '. Crea tu cuenta y entrena gratis 21 días.';
         const card = gate.querySelector('.auth-card') || gate, marca = card.querySelector('.auth-brand');
         card.insertBefore(p, marca ? marca.nextSibling : card.firstChild);
@@ -12911,21 +12911,21 @@
         c.width = 1080; c.height = 1350;
         const x = c.getContext('2d');
         const bg = x.createLinearGradient(0, 0, 1080, 1350);
-        bg.addColorStop(0, '#050A10'); bg.addColorStop(1, '#313131');
+        bg.addColorStop(0, '#050A10'); bg.addColorStop(1, '#1A2A12');
         x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
         const glow = x.createLinearGradient(0, 1050, 1080, 1350);
-        glow.addColorStop(0, 'rgba(204,204,204,0)'); glow.addColorStop(1, 'rgba(132,132,132,.35)');
+        glow.addColorStop(0, 'rgba(142,224,74,0)'); glow.addColorStop(1, 'rgba(78,138,34,.35)');
         x.fillStyle = glow; x.fillRect(0, 1050, 1080, 300);
         x.textAlign = 'center';
-        x.fillStyle = '#CCCCCC'; x.font = '900 64px Anton, sans-serif';
+        x.fillStyle = '#8EE04A'; x.font = '900 64px Anton, sans-serif';
         x.fillText('F O R J A', 540, 150);
-        x.fillStyle = '#ECECEC'; x.font = '900 150px Anton, sans-serif';
+        x.fillStyle = '#E6EBDD'; x.font = '900 150px Anton, sans-serif';
         x.fillText('SESIÓN ' + s.num, 540, 620);
-        x.fillStyle = '#B4B4B4'; x.font = '600 44px Inter, sans-serif';
+        x.fillStyle = '#AEB8A2'; x.font = '600 44px Inter, sans-serif';
         x.fillText(phFmt(s.date), 540, 700);
-        x.fillStyle = '#E3E3E3'; x.font = '900 58px Anton, sans-serif';
+        x.fillStyle = '#C4F07A'; x.font = '900 58px Anton, sans-serif';
         x.fillText(s.num > 1 ? ((s.num - 1) * CYCLE_DAYS) + '+ DÍAS FORJANDO' : 'EL PUNTO DE PARTIDA', 540, 850);
-        x.fillStyle = '#B4B4B4'; x.font = '600 36px Inter, sans-serif';
+        x.fillStyle = '#AEB8A2'; x.font = '600 36px Inter, sans-serif';
         x.fillText('El hierro se forja golpe a golpe.', 540, 1240);
 
         const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));

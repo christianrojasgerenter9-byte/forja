@@ -15,7 +15,7 @@ const CASCARA = [
   './index.html',
   './forja-racha.js',
   './forja-coach.js',
-  './forja-recetas.js', './forja-diario.js', './forja-rosa.js', './forja-box.js', './forja-programa5.js', './forja-convertidor.js', './forja-calent-anim.js', './forja-tema.css', './forja-aro-bn.png', './forja-marco-bn.png', './forja-boton.png', './forja-icono-caja-bn.png', './forja-logros-invitar.js', './forja-yoga.js',
+  './forja-recetas.js', './forja-diario.js', './forja-rosa.js', './forja-box.js', './forja-programa5.js', './forja-convertidor.js', './forja-calent-anim.js', './forja-tema.css', './forja-aro.png', './forja-marco.png', './forja-boton.png', './forja-icono-caja.png', './forja-logros-invitar.js', './forja-yoga.js',
   './manifest.json',
   './forja-icono-192.png',
   './forja-icono-512.png',
