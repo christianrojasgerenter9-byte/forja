@@ -5,8 +5,8 @@
    ============================================================ */
 :root{
   --bg:#000000;
-  --surface:rgba(16,20,17,.78);
-  --surface-2:rgba(26,32,26,.82);
+  --surface:rgba(16,20,17,.52);
+  --surface-2:rgba(26,32,26,.58);
   --surface-solid:#121612;
   --field-bg:#0F130F;
   --line:#3B4138;
@@ -41,11 +41,11 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .card,.fd-card,.meal,.diet-head,.auth-card,.nav-plan,.ad-card,.plan,.coach-card,.rec-card,.install-card,.playlist,.cal-result,.join-banner,.trial-banner,.coach-help,.percha-card,.cr-act{
   border:14px solid transparent !important;
   border-image:url('forja-marco.png') 20 / 14px stretch !important;
-  background-color:rgba(12,15,13,.88) !important;background-clip:padding-box !important;
+  background-color:rgba(12,15,13,.62) !important;background-clip:padding-box !important;
   box-shadow:0 12px 28px rgba(0,0,0,.65) !important;
   border-radius:0 !important;
 }
-.rec-card,.install-card{background:linear-gradient(180deg,rgba(20,24,20,.92),rgba(10,13,11,.92)) !important}
+.rec-card,.install-card{background:linear-gradient(180deg,rgba(20,24,20,.66),rgba(10,13,11,.66)) !important}
 /* Hero sin caja: el anillo flota sobre el fondo */
 .hero{background:transparent !important;border:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 
@@ -175,3 +175,7 @@ button:focus-visible,a.btn:focus-visible{outline:2.5px solid #fff !important;out
 }
 .topbar{background:#000;border-bottom:1px solid rgba(255,255,255,.14)}
 .sidebar{background:#000;border-right:1px solid rgba(255,255,255,.12);box-shadow:none}
+
+/* Tarjetas más transparentes para que se vean las estrellas.
+   Sin desenfoque detrás: un blur borraría las estrellas. */
+.card,.ex-card{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
