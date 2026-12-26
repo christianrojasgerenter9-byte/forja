@@ -6124,39 +6124,155 @@
       margin-bottom: 18px
     }
 
-    .rest-display {
-      text-align: center;
-      font-family: 'Anton', sans-serif;
-      font-size: 72px;
-      line-height: 1;
-      background: var(--molten);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    /* Botón circular del descanso (diseño "Forja lista") */
+    .rest-dial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0 20px
+    }
+
+    .boton-forja {
+      position: relative;
+      width: min(64vw, 240px);
+      height: min(64vw, 240px);
+      border-radius: 50%;
+      border: 4px solid #55534A;
+      background: radial-gradient(circle at 50% 38%, #1C2318 0%, #111610 62%, #0B0E0A 100%);
+      color: #D9F0C6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 0 28px rgba(142, 224, 74, .18),
+        0 16px 36px rgba(0, 0, 0, .65),
+        inset 0 0 24px rgba(0, 0, 0, .9);
+      transition: transform .14s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease
+    }
+
+    .boton-forja:hover {
+      border-color: #6FA62E;
+      box-shadow: 0 0 38px rgba(142, 224, 74, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(0, 0, 0, .85)
+    }
+
+    .boton-forja:active {
+      transform: scale(.95)
+    }
+
+    .boton-forja:focus-visible {
+      outline: 2px solid #C4F07A;
+      outline-offset: 6px
+    }
+
+    .boton-forja.activo,
+    .boton-forja.listo {
+      border-color: #8EE04A;
+      background: radial-gradient(circle at 50% 36%, #263E16 0%, #15210E 64%, #0B0E0A 100%);
+      box-shadow:
+        0 0 46px rgba(142, 224, 74, .5),
+        0 0 90px rgba(110, 210, 50, .22),
+        0 16px 36px rgba(0, 0, 0, .65),
+        inset 0 0 24px rgba(142, 224, 74, .22)
+    }
+
+    .boton-forja.urge {
+      animation: bfPulso 1s ease-in-out infinite
+    }
+
+    @keyframes bfPulso {
+      0%, 100% { box-shadow: 0 0 46px rgba(142, 224, 74, .5), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 24px rgba(142, 224, 74, .22) }
+      50% { box-shadow: 0 0 70px rgba(196, 240, 122, .75), 0 0 120px rgba(142, 224, 74, .35), 0 16px 36px rgba(0, 0, 0, .65), inset 0 0 30px rgba(142, 224, 74, .35) }
+    }
+
+    /* anillo de progreso: se vacía conforme corre el descanso */
+    .boton-forja .bf-aro {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+      overflow: visible
+    }
+
+    .boton-forja .bf-aro circle {
+      fill: none;
+      stroke: #8EE04A;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      filter: drop-shadow(0 0 3px rgba(142, 224, 74, .8));
+      transition: stroke-dashoffset .3s linear
+    }
+
+    .boton-forja .estado {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted, #AEB8A2)
+    }
+
+    .boton-forja.activo .estado,
+    .boton-forja.listo .estado {
+      color: #8EE04A
+    }
+
+    .boton-forja .tiempo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-variant-numeric: tabular-nums;
-      margin: 4px 0
+      font-size: clamp(2.2rem, 11vw, 3rem);
+      font-weight: 700;
+      line-height: 1;
+      color: #D9F0C6;
+      text-shadow: 0 0 14px rgba(142, 224, 74, .5), 0 2px 0 #000
     }
 
-    .rest-display.done {
-      background: linear-gradient(120deg, #2FD07A, #7CFF9B);
-      -webkit-background-clip: text;
-      background-clip: text
+    .boton-forja.listo .tiempo {
+      font-size: clamp(1.9rem, 9vw, 2.5rem);
+      color: #EAFBD9
     }
 
-    .rest-ring {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--line);
-      overflow: hidden;
-      margin: 12px 0 20px
+    .boton-forja .accion {
+      margin-top: .25rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6FA62E 0%, #3F6E17 100%);
+      border: 1px solid rgba(196, 240, 122, .55);
+      color: #F3FCEB;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      box-shadow: 0 0 14px rgba(142, 224, 74, .28)
     }
 
-    .rest-ring>i {
-      display: block;
-      height: 100%;
-      width: 100%;
-      background: var(--molten);
-      transition: width .25s linear
+    .boton-reiniciar {
+      padding: .5rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--line, #3B4138);
+      background: var(--surface-solid, #121612);
+      color: var(--text, #E6EBDD);
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .15s
+    }
+
+    .boton-reiniciar:hover:not(:disabled) {
+      border-color: var(--orange)
+    }
+
+    .boton-reiniciar:disabled {
+      opacity: .4;
+      cursor: not-allowed
     }
 
     .rest-setup {
@@ -6226,40 +6342,6 @@
       border-color: var(--orange);
       color: var(--text)
     }
-
-    .rest-controls {
-      display: flex;
-      gap: 10px
-    }
-
-    .rest-controls button {
-      flex: 1;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 15px;
-      transition: .15s
-    }
-
-    #restStart {
-      background: var(--molten);
-      color: #EAF6FB
-    }
-
-    #restStart:hover {
-      filter: brightness(1.08)
-    }
-
-    #restReset {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--line)
-    }
-
-    #restReset:hover {
-      border-color: var(--orange)
-    }
-
 
     /* ===== Fotos de progreso ===== */
     .ph-card {
@@ -12258,8 +12340,8 @@
     const REST_KEY = 'forja_rest_v2';
     function initRestTimer() {
       const $ = id => document.getElementById(id);
-      const modal = $('restModal'), disp = $('restDisplay'), bar = $('restBar');
-      const minEl = $('restMin'), secEl = $('restSec'), startBtn = $('restStart'), resetBtn = $('restReset');
+      const modal = $('restModal'), disp = $('restDisplay'), aro = $('restAro'), estadoEl = $('restEstado'), accionEl = $('restAccion');
+      const minEl = $('restMin'), secEl = $('restSec'), startBtn = $('restBoton'), resetBtn = $('restReset');
       const mini = $('restMini'), miniTxt = $('restMiniTxt'), miniArc = $('restMiniArc'), miniX = $('restMiniX');
       const CIRC = 2 * Math.PI * 19;
       let st = { t: 60, dl: 0, p: 60 };      /* t=total, dl=fecha limite ms, p=restante en pausa (null si corre) */
@@ -12460,10 +12542,17 @@
       function render() {
         const r = restante(), t = st.t || 1;
         const acabado = r <= 0;
+        const pausado = !corriendo() && r > 0 && r < t;
         disp.textContent = acabado ? '¡LISTO!' : fmt(r);
-        disp.classList.toggle('done', acabado);
-        bar.style.width = (acabado ? 0 : r / t * 100) + '%';
-        startBtn.textContent = corriendo() ? 'Pausar' : (r > 0 && r < t ? 'Seguir' : 'Iniciar');
+        aro.style.strokeDashoffset = String(acabado ? 100 : 100 * (1 - r / t));
+        estadoEl.textContent = acabado ? 'A la serie' : corriendo() ? 'Descansando' : pausado ? 'En pausa' : 'Forja lista';
+        accionEl.textContent = acabado ? 'Otra vez' : corriendo() ? 'Pausar' : pausado ? 'Seguir' : 'Iniciar';
+        startBtn.classList.toggle('activo', corriendo() && !acabado);
+        startBtn.classList.toggle('listo', acabado);
+        startBtn.classList.toggle('urge', corriendo() && r > 0 && r <= 10);
+        startBtn.setAttribute('aria-pressed', corriendo() ? 'true' : 'false');
+        startBtn.setAttribute('aria-label', accionEl.textContent + ' descanso, ' + (acabado ? 'terminado' : 'faltan ' + fmt(r)));
+        resetBtn.disabled = !corriendo() && r === t;
         minEl.disabled = secEl.disabled = corriendo();
         const vivo = (corriendo() && r > 0);
         mini.classList.toggle('on', vivo);
@@ -12671,8 +12760,17 @@
         <button class="rest-close" id="restClose" type="button" aria-label="Cerrar">✕</button>
       </div>
       <div class="rest-sub">Pon el tiempo que creas necesario.</div>
-      <div class="rest-display" id="restDisplay">01:00</div>
-      <div class="rest-ring"><i id="restBar"></i></div>
+      <div class="rest-dial">
+        <button id="restBoton" class="boton-forja" type="button" aria-pressed="false" aria-label="Iniciar descanso">
+          <svg class="bf-aro" viewBox="0 0 100 100" aria-hidden="true">
+            <circle id="restAro" cx="50" cy="50" r="49" pathLength="100"></circle>
+          </svg>
+          <span id="restEstado" class="estado">Forja lista</span>
+          <span id="restDisplay" class="tiempo">01:00</span>
+          <span id="restAccion" class="accion">Iniciar</span>
+        </button>
+        <button id="restReset" class="boton-reiniciar" type="button" disabled>Reiniciar</button>
+      </div>
       <div class="rest-setup">
         <div class="rest-field"><label>Minutos</label>
           <input id="restMin" type="number" min="0" max="59" value="1" inputmode="numeric">
@@ -12689,10 +12787,6 @@
         <button type="button" data-s="90">1:30</button>
         <button type="button" data-s="120">2 min</button>
         <button type="button" data-s="180">3 min</button>
-      </div>
-      <div class="rest-controls">
-        <button id="restStart" type="button">Iniciar</button>
-        <button id="restReset" type="button">Reiniciar</button>
       </div>
     </div>
   </div>
